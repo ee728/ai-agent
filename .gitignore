@@ -1,0 +1,9 @@
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.env
+backend/data/projects/
+backend/data/chroma_db/
+.DS_Store
+*.log
