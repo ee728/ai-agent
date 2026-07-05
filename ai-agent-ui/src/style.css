@@ -1,5 +1,7 @@
-/* ===== Material Design 3 色彩令牌（仅颜色，不改变尺寸） ===== */
+/* ===== 群策 · Coze-Inspired 设计系统 ===== */
+
 :root {
+  /* ── 基础色彩（淡紫灰调，年轻清爽）── */
   --md-sys-color-primary: #6750A4;
   --md-sys-color-on-primary: #FFFFFF;
   --md-sys-color-primary-container: #EADDFF;
@@ -10,37 +12,78 @@
   --md-sys-color-secondary-container: #E8DEF8;
   --md-sys-color-on-secondary-container: #1D192B;
 
-  --md-sys-color-surface: #FEF7FF;
+  --md-sys-color-surface: #F8F9FB;          /* 微灰底 */
   --md-sys-color-on-surface: #1D1B20;
   --md-sys-color-surface-variant: #E7E0EC;
-  --md-sys-color-on-surface-variant: #49454F;
+  --md-sys-color-on-surface-variant: #6B7280;  /* 柔化文字 */
 
-  --md-sys-color-surface-container: #F3EDF7;
-  --md-sys-color-surface-container-high: #ECE6F0;
-  --md-sys-color-surface-container-highest: #E6E0EA;
+  --md-sys-color-surface-container: #FFFFFF;
+  --md-sys-color-surface-container-high: #F9FAFB;
+  --md-sys-color-surface-container-highest: #F3F4F6;
 
-  --md-sys-color-outline: #79747E;
-  --md-sys-color-outline-variant: #CAC4D0;
+  --md-sys-color-outline: #D1D5DB;
+  --md-sys-color-outline-variant: #E5E7EB;
 
-  --md-sys-elevation-1: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
-  --md-sys-elevation-2: 0 3px 6px rgba(0,0,0,0.15), 0 2px 4px rgba(0,0,0,0.12);
-  --md-sys-elevation-3: 0 10px 20px rgba(0,0,0,0.15), 0 3px 6px rgba(0,0,0,0.10);
+  /* ── Coze 阴影体系 ── */
+  --coze-shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+  --coze-shadow-md: 0 2px 8px rgba(0,0,0,0.06);
+  --coze-shadow-lg: 0 4px 16px rgba(0,0,0,0.08);
+  --coze-shadow-xl: 0 8px 32px rgba(0,0,0,0.10);
+
+  /* ── Coze 圆角体系 ── */
+  --coze-radius-sm: 6px;
+  --coze-radius-md: 8px;
+  --coze-radius-lg: 12px;
+  --coze-radius-xl: 16px;
+  --coze-radius-2xl: 20px;
+
+  /* ── Coze 过渡 ── */
+  --coze-transition: 0.2s ease;
+
+  /* ── Agent 四色 ── */
+  --agent-clarifier: #4A90D9;
+  --agent-decomposer: #27AE60;
+  --agent-reviewer: #E67E22;
+  --agent-planner: #8E44AD;
+
+  /* ── 品牌色 ── */
+  --brand-accent: #6366f1;              /* 紫蓝渐变主色 */
+  --brand-gradient: linear-gradient(135deg, #6366f1, #8b5cf6);
+
+  /* ── 动画 ── */
+  --easing-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.35s ease;
 }
 
-* {
+/* ── 全局 Reset ── */
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   background: var(--md-sys-color-surface);
   color: var(--md-sys-color-on-surface);
   min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 #app {
   display: flex;
   min-height: 100vh;
 }
+
+/* ── 全局滚动条 ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--md-sys-color-outline-variant);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--md-sys-color-outline); }

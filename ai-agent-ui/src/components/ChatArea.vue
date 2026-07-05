@@ -34,7 +34,12 @@
             <i :class="msg.role === 'bot' ? msg.agentIcon || 'fas fa-robot' : 'fas fa-user'"></i>
           </div>
           <div class="message-content" :class="msg.role">
-            <div class="message-text" v-if="msg.content">{{ msg.content }}</div>
+            <ThinkBlock :content="msg.content" />
+            <div class="message-text" v-if="msg.content && msg.role === 'bot'">
+              <MessageRenderer :content="msg.content" />
+              <span v-if="isTyping && index === messages.length-1" class="stream-cursor">|</span>
+            </div>
+            <div class="message-text" v-else-if="msg.content && msg.role !== 'bot'">{{ msg.content }}</div>
             <div class="message-image" v-if="msg.image">
               <img :src="msg.image" alt="上传的图片" />
             </div>
@@ -67,9 +72,11 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch, nextTick } from 'vue'
+import { ref, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import type { Message, Agent } from '../types'
 import MessageInput from './MessageInput.vue'
+import ThinkBlock from './chat/ThinkBlock.vue'
+import MessageRenderer from './chat/MessageRenderer.vue'
 
 const props = defineProps<{
   agent: Agent
@@ -80,17 +87,35 @@ const emit = defineEmits<{
   (e: 'send-message', text: string, image?: string): void
 }>()
 
-const messages = ref<Message[]>([
-  {
+// 从 localStorage 加载历史消息
+function loadMessages(agentId: string): Message[] {
+  try {
+    const raw = localStorage.getItem(`qunce_chat_${agentId}`)
+    if (raw) return JSON.parse(raw)
+  } catch { /* ignore */ }
+  return [{
     role: 'bot',
     content: props.agent.welcomeMessage,
     time: new Date().toLocaleTimeString(),
     agentIcon: props.agent.icon,
     agentColor: props.agent.primaryColor,
-  }
-])
+  }]
+}
+
+function saveMessages(agentId: string, msgs: Message[]) {
+  try {
+    const toSave = msgs.slice(-50) // 只保留最近50条
+    localStorage.setItem(`qunce_chat_${agentId}`, JSON.stringify(toSave))
+  } catch { /* ignore */ }
+}
+
+const messages = ref<Message[]>(loadMessages(props.agent.id))
+
+// 自动保存
+watch(messages, (val) => saveMessages(props.agent.id, val), { deep: true })
 
 const isTyping = ref(false)
+const streamingContent = ref('')
 const messageListRef = ref<HTMLElement | null>(null)
 
 watch(() => props.agent, (newAgent) => {
@@ -117,13 +142,11 @@ const scrollToBottom = async () => {
 const sendText = (text: string) => {
   emit('send-message', text)
   addUserMessage(text)
-  simulateReply()
 }
 
 const sendImage = (imageBase64: string) => {
   emit('send-message', '📷 图片', imageBase64)
   addUserMessage('📷 图片', imageBase64)
-  simulateReply('收到一张图片，让我看看... 👀')
 }
 
 const addUserMessage = (content: string, image?: string) => {
@@ -136,46 +159,48 @@ const addUserMessage = (content: string, image?: string) => {
   scrollToBottom()
 }
 
-const simulateReply = (customReply?: string) => {
-  isTyping.value = true
-  scrollToBottom()
-  setTimeout(() => {
-    let reply = customReply || generateReplyByAgent(props.agent)
-    messages.value.push({
-      role: 'bot',
-      content: reply,
-      time: new Date().toLocaleTimeString(),
-      agentIcon: props.agent.icon,
-      agentColor: props.agent.primaryColor,
-    })
-    isTyping.value = false
-    scrollToBottom()
-  }, 800 + Math.random() * 600)
+// SSE 集成：父组件通过 window events 驱动流式写入
+function handleSseEvent(e: CustomEvent) {
+  const { eventType, data, agent } = e.detail
+  switch (eventType) {
+    case 'agent_start':
+      isTyping.value = true
+      streamingContent.value = ''
+      if (!messages.value.length || messages.value[messages.value.length - 1].role !== 'bot' || messages.value[messages.value.length - 1].agentIcon !== agent.icon) {
+        messages.value.push({
+          role: 'bot',
+          content: '',
+          time: new Date().toLocaleTimeString(),
+          agentIcon: agent.icon,
+          agentColor: agent.primaryColor,
+          agentRole: agent.role,
+        })
+      }
+      break
+    case 'token':
+      streamingContent.value += (data.content || '')
+      { const last = messages.value[messages.value.length - 1]
+      if (last && last.role === 'bot') last.content = streamingContent.value }
+      scrollToBottom()
+      break
+    case 'agent_end':
+      isTyping.value = false
+      streamingContent.value = ''
+      break
+    case 'conclusion':
+      break
+    case 'error':
+      isTyping.value = false
+      messages.value.push({ role: 'system', content: '❌ ' + (data.error || '请求失败'), time: new Date().toLocaleTimeString() })
+      break
+  }
 }
 
-const generateReplyByAgent = (agent: Agent): string => {
-  const userInput = messages.value.filter(m => m.role === 'user').pop()?.content || ''
-  const lower = userInput.toLowerCase()
-  switch (agent.id) {
-    case 'requirement':
-      if (lower.includes('项目') || lower.includes('目标')) return '好的，我们来梳理一下项目目标。请告诉我主要功能点？'
-      if (lower.includes('用户') || lower.includes('角色')) return '用户角色分析很关键，能详细描述一下用户画像吗？'
-      return '需求澄清中… 能提供更多背景信息吗？'
-    case 'tech':
-      if (lower.includes('架构') || lower.includes('技术')) return '我们可以采用微服务架构，前端用Vue，后端用Node.js。'
-      if (lower.includes('数据库') || lower.includes('存储')) return '建议使用PostgreSQL，支持复杂查询。'
-      return '技术方案正在拆解，请稍候。'
-    case 'quality':
-      if (lower.includes('测试') || lower.includes('bug')) return '测试策略应包括单元测试、集成测试和端到端测试。'
-      if (lower.includes('质量') || lower.includes('标准')) return '我们将制定质量度量标准，包括代码覆盖率和缺陷密度。'
-      return '质量审查进行中，确保每个环节都有检验。'
-    case 'delivery':
-      if (lower.includes('时间') || lower.includes('进度')) return '根据当前需求，我们建议分阶段交付，首个里程碑在两周后。'
-      if (lower.includes('风险') || lower.includes('问题')) return '风险识别和应对计划已启动，我们会定期回顾。'
-      return '交付规划中，请确认关键里程碑。'
-    default:
-      return '收到，我会尽快回复。'
-  }
+onMounted(() => { window.addEventListener('chat-sse', handleSseEvent as EventListener) })
+onUnmounted(() => { window.removeEventListener('chat-sse', handleSseEvent as EventListener) })
+
+function stripThink(content: string): string {
+  return content.replace(/<!--think-->[\s\S]*?<!--\/think-->/g, '')
 }
 
 const clearChat = () => {
@@ -188,6 +213,7 @@ const clearChat = () => {
       agentColor: props.agent.primaryColor,
     }
   ]
+  streamingContent.value = ''
   scrollToBottom()
 }
 </script>
@@ -313,29 +339,26 @@ const clearChat = () => {
   box-shadow: var(--md-sys-elevation-1);
 }
 .message-content {
-  background: var(--md-sys-color-surface-container-highest);
-  padding: 12px 16px;
-  border-radius: 20px 20px 20px 6px;
-  font-size: 15px;
-  line-height: 1.5;
+  background: var(--md-sys-color-surface-container);
+  padding: 14px 18px;
+  border-radius: var(--coze-radius-xl, 16px) var(--coze-radius-xl, 16px) var(--coze-radius-xl, 16px) var(--coze-radius-sm, 6px);
+  font-size: 14px; line-height: 1.6;
   color: var(--md-sys-color-on-surface);
-  max-width: 85%;
-  border: 1px solid var(--md-sys-color-outline-variant);
+  max-width: 85%; border: none;
   word-break: break-word;
-  box-shadow: var(--md-sys-elevation-1);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  box-shadow: var(--coze-shadow-sm, 0 1px 2px rgba(0,0,0,.04));
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
   cursor: default;
 }
 .message-content:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--md-sys-elevation-2);
+  transform: translateY(-1px);
+  box-shadow: var(--coze-shadow-md, 0 2px 8px rgba(0,0,0,.06));
 }
 .message.user .message-content {
-  background: var(--md-sys-color-primary-container);
-  color: var(--md-sys-color-on-primary-container);
-  border-radius: 20px 20px 6px 20px;
+  background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+  color: #1e1b4b;
+  border-radius: var(--coze-radius-xl, 16px) var(--coze-radius-xl, 16px) var(--coze-radius-sm, 6px) var(--coze-radius-xl, 16px);
   margin-left: auto;
-  border-color: var(--md-sys-color-primary-container);
 }
 .message.user {
   flex-direction: row-reverse;
@@ -391,6 +414,8 @@ const clearChat = () => {
   0%, 60%, 100% { transform: translateY(0); opacity: 0.3; }
   30% { transform: translateY(-6px); opacity: 1; }
 }
+.stream-cursor { animation: blink 1s step-end infinite; color: var(--md-sys-color-primary); font-weight: 700; }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 .message-list-container::-webkit-scrollbar {
   width: 4px;
 }
