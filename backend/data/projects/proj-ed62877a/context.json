@@ -1,0 +1,12 @@
+{
+  "project_id": "proj-ed62877a",
+  "name": "TestProject",
+  "domain": "ethercat",
+  "original_requirement": "Build an EtherCAT config tool with device scan and PDO mapping",
+  "public_conclusions": [],
+  "round_summaries": [],
+  "corrections": [],
+  "project_memory": "",
+  "created_at": "2026-07-05T23:35:56.147929",
+  "updated_at": "2026-07-05T23:35:56.147935"
+}

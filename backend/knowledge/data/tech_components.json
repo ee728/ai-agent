@@ -1,0 +1,42 @@
+[
+  {
+    "id": "tc-001",
+    "type": "technology_stack",
+    "category": "frontend",
+    "name": "Vue 3 + TypeScript + Vite",
+    "content": "前端采用Vue 3 Composition API + TypeScript + Vite构建。组件库可选Element Plus或Ant Design Vue。开发模式：Composition API + script setup语法。状态管理用Pinia。复杂页面开发估3-5人天，简单页面1-2人天。",
+    "tags": ["vue", "typescript", "vite", "前端"]
+  },
+  {
+    "id": "tc-002",
+    "type": "technology_stack",
+    "category": "backend",
+    "name": "Python FastAPI",
+    "content": "后端采用Python FastAPI框架。支持异步IO、WebSocket/SSE流式响应、自动生成OpenAPI文档。与LLM集成的标准方案。单接口开发估0.5-1人天，复杂业务逻辑2-3人天。",
+    "tags": ["fastapi", "python", "后端", "API"]
+  },
+  {
+    "id": "tc-003",
+    "type": "technology_stack",
+    "category": "embedded",
+    "name": "EtherCAT从站协议栈",
+    "content": "EtherCAT从站开发常用协议栈：倍福SSC(Slave Stack Code)、开源SOEM(Simple Open EtherCAT Master)、IgH EtherCAT Master。从站控制器常用倍福ET1100或TI AM335x。从站软件开发涉及：ESI文件生成、PDO映射配置、状态机实现、DC时钟同步。协议栈集成估5-10人天。",
+    "tags": ["ethercat", "协议栈", "嵌入式", "从站"]
+  },
+  {
+    "id": "tc-004",
+    "type": "technology_stack",
+    "category": "database",
+    "name": "ChromaDB向量数据库",
+    "content": "ChromaDB用于知识库的向量存储和语义检索。轻量级，支持持久化存储，Python原生API。适合RAG场景的知识检索。不需要独立部署服务器。摄入和检索性能满足内部使用需求。",
+    "tags": ["chromadb", "向量数据库", "RAG", "知识库"]
+  },
+  {
+    "id": "tc-005",
+    "type": "technology_stack",
+    "category": "configuration",
+    "name": "ESI文件解析",
+    "content": "ESI(EtherCAT Slave Information)文件为XML格式，描述从站的配置信息。包含：厂商信息、设备描述、PDO映射定义、对象字典定义、DC配置。解析库可用Python xml.etree或lxml。需要校验XML Schema合规性。ESI文件通常由从站供应商提供或通过SSC工具生成。",
+    "tags": ["ethercat", "ESI", "XML", "解析"]
+  }
+]

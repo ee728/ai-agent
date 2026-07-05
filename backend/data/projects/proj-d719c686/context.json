@@ -1,0 +1,31 @@
+{
+  "project_id": "proj-d719c686",
+  "name": "test2",
+  "domain": "ethercat",
+  "original_requirement": "EtherCAT config tool",
+  "public_conclusions": [
+    {
+      "id": "conc-0298d24c",
+      "content": "好的，收到您的需求。作为一名资深BA，我来为您分析这个“EtherCAT config tool”的原始需求。",
+      "source_agent": "clarifier",
+      "source_mode": "one-on-one",
+      "confirmed_at": "2026-06-25T14:40:31.162595",
+      "category": "functional",
+      "immutable": true
+    },
+    {
+      "id": "conc-ded35906",
+      "content": "\"suggested_question\": \"扫描从站的具体流程是怎样的？是自动扫描还是手动触发？扫描成功后，工具界面需要展示从站的哪些关键信息？\"",
+      "source_agent": "clarifier",
+      "source_mode": "one-on-one",
+      "confirmed_at": "2026-06-25T14:40:31.162595",
+      "category": "functional",
+      "immutable": true
+    }
+  ],
+  "round_summaries": [],
+  "corrections": [],
+  "project_memory": "",
+  "created_at": "2026-06-25T14:40:14.175544",
+  "updated_at": "2026-06-25T14:40:31.167579"
+}

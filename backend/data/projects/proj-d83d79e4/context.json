@@ -1,0 +1,12 @@
+{
+  "project_id": "proj-d83d79e4",
+  "name": "Test",
+  "domain": "ethercat",
+  "original_requirement": "Build EtherCAT slave config tool with device scanning and PDO mapping",
+  "public_conclusions": [],
+  "round_summaries": [],
+  "corrections": [],
+  "project_memory": "",
+  "created_at": "2026-07-06T00:53:41.959298",
+  "updated_at": "2026-07-06T00:53:41.959313"
+}

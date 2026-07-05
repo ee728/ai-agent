@@ -1,0 +1,65 @@
+[
+  {
+    "id": "bc-ethercat-001",
+    "type": "business_domain",
+    "domain": "industrial_communication",
+    "title": "EtherCAT从站状态机",
+    "content": "EtherCAT从站设备遵循标准状态机：Init→Pre-Operational→Safe-Operational→Operational。状态转换由主站通过写入AL Control寄存器(0x0120)控制，从站通过AL Status寄存器(0x0130)反馈当前状态。配置工具需要展示每个从站的当前状态、支持状态转换操作、检测非正常状态转换。从站数量通常为1-65535个，大型网络可能包含数百个从站。",
+    "tags": ["ethercat", "state_machine", "从站", "配置"],
+    "risk_level": "medium"
+  },
+  {
+    "id": "bc-ethercat-002",
+    "type": "business_domain",
+    "domain": "industrial_communication",
+    "title": "PDO映射与过程数据",
+    "content": "PDO(Process Data Object)映射定义了从站过程数据在EtherCAT帧中的布局。包括RxPDO(主站→从站)和TxPDO(从站→主站)。映射通过SM(SyncManager)和FMMU(Fieldbus Memory Management Unit)实现。可变PDO映射允许动态修改映射关系，需要配置工具支持图形化映射编辑。PDO映射错误可能导致过程数据错位，是常见的配置问题。",
+    "tags": ["ethercat", "PDO", "过程数据", "映射"],
+    "risk_level": "high"
+  },
+  {
+    "id": "bc-ethercat-003",
+    "type": "business_domain",
+    "domain": "industrial_communication",
+    "title": "CoE协议与对象字典",
+    "content": "CoE(CANopen over EtherCAT)使用对象字典(0x0000-0xFFFF)管理从站参数。常用对象：0x1000设备类型、0x1008设备名称、0x1018厂商ID、0x1600-0x17FF RxPDO映射、0x1A00-0x1BFF TxPDO映射、0x1C00-0x1C13 SM配置。配置工具需要支持对象字典的浏览、搜索、编辑和导入/导出。对象字典配置错误可能导致从站无法正常启动。",
+    "tags": ["ethercat", "CoE", "对象字典", "配置"],
+    "risk_level": "medium"
+  },
+  {
+    "id": "bc-ethercat-004",
+    "type": "business_domain",
+    "domain": "industrial_communication",
+    "title": "FoE固件升级协议",
+    "content": "FoE(File over EtherCAT)协议用于通过EtherCAT网络升级从站固件。支持文件传输操作：读/写/列表。固件文件通常为.bin或.hex格式。升级过程需要：1)验证文件兼容性(检查厂商ID和产品ID) 2)备份当前固件 3)传输新固件 4)校验完整性 5)重启从站。升级失败修复策略：自动回滚到备份版本。关键约束：升级期间不能中断通信。",
+    "tags": ["ethercat", "FoE", "固件升级", "协议"],
+    "risk_level": "high"
+  },
+  {
+    "id": "bc-ethercat-005",
+    "type": "business_domain",
+    "domain": "industrial_communication",
+    "title": "分布式时钟DC同步",
+    "content": "EtherCAT分布式时钟(DC)实现从站间纳秒级同步。主站发送ARMW报文，从站锁存本地时钟。Sync0/Sync1信号用于触发同步事件。时钟漂移补偿通过调整从站时钟速度实现。DC配置不正确会导致从站间同步误差增大，影响运动控制和数据采集精度。配置工具需要显示DC状态、漂移量和同步误差。",
+    "tags": ["ethercat", "DC", "时钟同步", "配置"],
+    "risk_level": "high"
+  },
+  {
+    "id": "bc-profinet-001",
+    "type": "business_domain",
+    "domain": "industrial_communication",
+    "title": "Profinet设备命名与寻址",
+    "content": "Profinet设备通过设备名称(Device Name)和IP地址进行标识。DCP协议用于设备发现和名称分配。设备名称必须唯一。IO控制器通过AR(Application Relation)与IO设备建立通信关系。配置工具需要支持DCP扫描、设备名称配置、IP地址设置和网络拓扑发现。",
+    "tags": ["profinet", "DCP", "设备命名", "配置"],
+    "risk_level": "medium"
+  },
+  {
+    "id": "bc-rapidio-001",
+    "type": "business_domain",
+    "domain": "high_speed_communication",
+    "title": "RapidIO交换机路由配置",
+    "content": "RapidIO交换机通过路由表实现端点间的高速数据交换。路由表基于8位或16位设备ID进行查找。支持多播和单播路由。交换机端口可配置为不同速率(1.25G/2.5G/3.125G/5G/6.25Gbps)。配置错误可能导致数据包丢失或网络环路。配置工具需要支持路由表的可视化管理、端口状态监控和环路检测。",
+    "tags": ["rapidio", "交换机", "路由", "配置"],
+    "risk_level": "high"
+  }
+]
