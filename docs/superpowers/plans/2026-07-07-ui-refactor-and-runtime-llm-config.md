@@ -1,4 +1,4 @@
-# UI 重构 + 运行时 LLM 配置 实施计划
+﻿# UI 重构 + 运行时 LLM 配置 实施计划
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -29,14 +29,24 @@
 
 ---
 
-## Open Questions（需用户在审 plan 时回答；以下为推荐默认值）
 
-1. **设计方向**：推荐 **"Geist + Zinc + Electric Blue accent"**（Linear 风格 calm B2B）；备选 A: "Vercel monochrome Geist + 黑白"；备选 B: "Notion 风 warm cream + ink + 深绿 accent"
-2. **key 存储位置**：推荐 **localStorage**（前端持有、随请求 header 透传）；备选 A: 后端持久化到 `backend/data/settings.json`（多设备共享，但需重启生效）
-3. **设置按钮位置**：推荐 **左侧栏底部齿轮图标**（与"群策"品牌同侧，不抢顶栏焦点）；备选 A: 顶栏右上角齿轮
-4. **Agent Planner 的紫色 `#8E44AD` 是否调整**：推荐 **调整为 emerald `#059669`** 让 4 Agent 配色全部落在"中性 + 高饱和单色"轴上；保留原色则违反 LILA 规则
 
----
+## Decisions（已确定）
+
+1. **设计方向**: Geist + Zinc + Electric Blue accent (#0066FF)
+2. **Key 存储位置**: **后端持久化** ackend/data/settings.json（前端通过 GET/POST /api/v1/settings/llm 维护）
+3. **设置按钮位置**: 侧边栏底部齿轮图标
+4. **Agent Planner 颜色**: 从紫色 #8E44AD 调整为 emerald #059669`r
+
+## v2 关键变更（相对 v1）
+
+- v1 计划 key 由前端持有 + header 透传 -> **v2 改为后端持久化 + 启动加载**
+- v1 的 X-Api-Key / X-Base-Url / X-Model header 注入删除
+- 前端通过 POST /api/v1/settings/llm 修改后端 settings
+- 前端通过 GET /api/v1/settings/llm 拉取当前 settings（key 用 mask 后返回）
+- apiFetch 只保留 401 拦截 + qunce:open-settings 事件派发，不注入 header
+
+------
 
 ## File Structure
 
