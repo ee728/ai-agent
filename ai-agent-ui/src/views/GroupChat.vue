@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="group-chat">
     <MainSidebar
       activeMode="group"
@@ -254,7 +254,7 @@ const sidebarPhases = computed(()=>[
   {role:'clarifier',label:'需求分析',agentName:'需求澄清师',color:'#4A90D9',active:currentSpeaker.value==='clarifier',done:timelineItems.value.some(t=>t.agent==='clarifier')},
   {role:'decomposer',label:'技术拆解',agentName:'技术拆解师',color:'#27AE60',active:currentSpeaker.value==='decomposer',done:timelineItems.value.some(t=>t.agent==='decomposer')},
   {role:'reviewer',label:'质量审查',agentName:'质量审查师',color:'#E67E22',active:currentSpeaker.value==='reviewer',done:timelineItems.value.some(t=>t.agent==='reviewer')},
-  {role:'planner',label:'交付规划',agentName:'交付规划师',color:'#8E44AD',active:currentSpeaker.value==='planner',done:timelineItems.value.some(t=>t.agent==='planner')},
+  {role:'planner',label:'交付规划',agentName:'交付规划师',color:'#059669',active:currentSpeaker.value==='planner',done:timelineItems.value.some(t=>t.agent==='planner')},
 ])
 
 // 圆形指示器版本（替代线性）
@@ -262,14 +262,14 @@ const circularPhases = computed(()=>[
   {role:'clarifier',label:'需求分析',agentName:'需求澄清师',color:'#4A90D9',icon:'fas fa-search',active:currentSpeaker.value==='clarifier',done:timelineItems.value.some(t=>t.agent==='clarifier')},
   {role:'decomposer',label:'技术拆解',agentName:'技术拆解师',color:'#27AE60',icon:'fas fa-code',active:currentSpeaker.value==='decomposer',done:timelineItems.value.some(t=>t.agent==='decomposer')},
   {role:'reviewer',label:'质量审查',agentName:'质量审查师',color:'#E67E22',icon:'fas fa-shield-halved',active:currentSpeaker.value==='reviewer',done:timelineItems.value.some(t=>t.agent==='reviewer')},
-  {role:'planner',label:'交付规划',agentName:'交付规划师',color:'#8E44AD',icon:'fas fa-clipboard-list',active:currentSpeaker.value==='planner',done:timelineItems.value.some(t=>t.agent==='planner')},
+  {role:'planner',label:'交付规划',agentName:'交付规划师',color:'#059669',icon:'fas fa-clipboard-list',active:currentSpeaker.value==='planner',done:timelineItems.value.some(t=>t.agent==='planner')},
 ])
 
 const phases = computed(()=>[
   {role:'clarifier',label:'需求分析',color:'#4A90D9',active:currentSpeaker.value==='clarifier',done:timelineItems.value.some(t=>t.agent==='clarifier')},
   {role:'decomposer',label:'技术拆解',color:'#27AE60',active:currentSpeaker.value==='decomposer',done:timelineItems.value.some(t=>t.agent==='decomposer')},
   {role:'reviewer',label:'质量审查',color:'#E67E22',active:currentSpeaker.value==='reviewer',done:timelineItems.value.some(t=>t.agent==='reviewer')},
-  {role:'planner',label:'交付规划',color:'#8E44AD',active:currentSpeaker.value==='planner',done:timelineItems.value.some(t=>t.agent==='planner')},
+  {role:'planner',label:'交付规划',color:'#059669',active:currentSpeaker.value==='planner',done:timelineItems.value.some(t=>t.agent==='planner')},
 ])
 
 interface DiscussionItem { type:'agent-message'|'adversarial'|'system'; agent?:AgentRole; content:string; round?:number; severity?:string }
@@ -483,7 +483,7 @@ onUnmounted(() => { saveHistory() })
 /* 项目切换条 */
 .gp-project-bar{display:flex;gap:6px;padding:8px 16px;background:var(--md-sys-color-surface);border-bottom:1px solid var(--md-sys-color-outline-variant);flex-shrink:0}
 .gp-select{flex:1;padding:6px 10px;border-radius:8px;border:1px solid var(--md-sys-color-outline-variant);background:var(--md-sys-color-surface);font-size:12px;color:var(--md-sys-color-on-surface)}
-.gp-new-btn{width:28px;height:28px;border:none;border-radius:8px;background:var(--brand-gradient);color:#fff;font-size:16px;cursor:pointer;flex-shrink:0}
+.gp-new-btn{width:28px;height:28px;border:none;border-radius:8px;background:var(--brand-accent);color:#fff;font-size:16px;cursor:pointer;flex-shrink:0}
 .side-panel{width:280px;flex-shrink:0;padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;border-left:1px solid var(--md-sys-color-outline-variant);height:100%;background:var(--md-sys-color-surface-container)}
 
 /* ===== 未开始空状态 ===== */
@@ -501,7 +501,7 @@ onUnmounted(() => { saveHistory() })
 /* ===== 阶段横幅 ===== */
 .phase-banner{display:flex;align-items:center;gap:12px;padding:6px 20px;animation:bannerIn .5s ease}
 .phase-banner.analysis{--pb-color:#4A90D9}.phase-banner.decompose{--pb-color:#27AE60}
-.phase-banner.debate{--pb-color:#E67E22}.phase-banner.plan{--pb-color:#8E44AD}
+.phase-banner.debate{--pb-color:#E67E22}.phase-banner.plan{--pb-color:#059669}
 .phase-banner.done{--pb-color:#16a34a}
 .pb-line{flex:1;height:1px;background:var(--pb-color,#ddd);opacity:0.3}
 .pb-text{font-size:12px;font-weight:700;color:var(--pb-color,#666);white-space:nowrap;text-transform:uppercase;letter-spacing:1px}
@@ -604,7 +604,7 @@ onUnmounted(() => { saveHistory() })
 
 /* ===== 操作栏 ===== */
 .discussion-actions{padding:12px 24px;border-top:1px solid var(--md-sys-color-outline-variant);display:flex;gap:8px;align-items:center;flex-shrink:0;background:var(--md-sys-color-surface)}
-.btn-start{padding:10px 28px;background:var(--brand-gradient,linear-gradient(135deg,#6366f1,#8b5cf6));color:#fff;border:none;border-radius:var(--coze-radius-lg,12px);cursor:pointer;font-weight:700;font-size:14px;box-shadow:0 4px 16px rgba(99,102,241,.3);transition:var(--coze-transition,.2s ease)}
+.btn-start{padding:10px 28px;background:var(--brand-accent);color:#fff;border:none;border-radius:var(--coze-radius-lg,12px);cursor:pointer;font-weight:700;font-size:14px;box-shadow:0 4px 16px rgba(99,102,241,.3);transition:var(--coze-transition,.2s ease)}
 .btn-start:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 24px rgba(99,102,241,.45)}
 .btn-start:disabled{opacity:.4;cursor:not-allowed}
 .btn-restart,.btn-correct{padding:8px 18px;background:var(--md-sys-color-surface);border:1px solid var(--md-sys-color-outline-variant);color:var(--md-sys-color-on-surface-variant);border-radius:18px;cursor:pointer;font-size:13px;font-weight:500}
@@ -625,7 +625,7 @@ onUnmounted(() => { saveHistory() })
 .sg-num{font-size:22px;font-weight:700;color:var(--c);display:block}
 .sg-lbl{font-size:10px;color:var(--md-sys-color-on-surface-variant)}
 
-:root{--clarifier:#4A90D9;--decomposer:#27AE60;--reviewer:#E67E22;--planner:#8E44AD}
+:root{--clarifier:#4A90D9;--decomposer:#27AE60;--reviewer:#E67E22;--planner:#059669}
 
 @keyframes slideIn{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
 @keyframes bannerIn{from{opacity:0;transform:scaleY(0)}to{opacity:1;transform:scaleY(1)}}

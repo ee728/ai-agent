@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="agenda-tree" v-if="categories.length > 0">
     <div class="at-header">
       <h3><i class="fas fa-list-tree"></i> 议程总表</h3>
@@ -95,7 +95,7 @@ function catPct(catIdx: number): number {
 }
 
 function getTopicColor(_catIdx: number, _topicIdx: number): string {
-  const colors = ['#4A90D9', '#27AE60', '#E67E22', '#8E44AD']
+  const colors = ['#4A90D9', '#27AE60', '#E67E22', '#059669']
   return colors[_catIdx % colors.length]
 }
 
@@ -138,8 +138,8 @@ watch(activeCatIdx, (idx) => {
 }
 .at-progress {
   font-size: 12px; font-weight: 700;
-  color: var(--brand-accent, #6366f1);
-  background: color-mix(in srgb, var(--brand-accent, #6366f1) 10%, transparent);
+  color: var(--brand-accent, #0066ff);
+  background: color-mix(in srgb, var(--brand-accent, #0066ff) 10%, transparent);
   padding: 2px 10px; border-radius: 10px;
 }
 
@@ -153,7 +153,7 @@ watch(activeCatIdx, (idx) => {
   overflow: hidden; transition: all 0.2s ease;
 }
 .at-category.active {
-  background: color-mix(in srgb, var(--brand-accent, #6366f1) 5%, transparent);
+  background: color-mix(in srgb, var(--brand-accent, #0066ff) 5%, transparent);
 }
 .atc-header {
   display: flex; align-items: center; gap: 8px;
@@ -173,7 +173,7 @@ watch(activeCatIdx, (idx) => {
   border-radius: 2px; overflow: hidden; flex-shrink: 0;
 }
 .atc-bar-fill {
-  height: 100%; background: var(--brand-accent, #6366f1);
+  height: 100%; background: var(--brand-accent, #0066ff);
   border-radius: 2px; transition: width 0.5s ease;
 }
 

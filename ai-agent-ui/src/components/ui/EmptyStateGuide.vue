@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="hero">
     <div class="hero-icon">
       <div class="hi-ring"></div>
@@ -54,7 +54,7 @@ function handleStart() {
 .hero-icon { position: relative; margin-bottom: 28px; }
 .hi-ring {
   width: 80px; height: 80px; border-radius: 50%;
-  background: conic-gradient(from 0deg, #4A90D9, #27AE60, #E67E22, #8E44AD, #4A90D9);
+  background: conic-gradient(from 0deg, #4A90D9, #27AE60, #E67E22, #059669, #4A90D9);
   animation: spin 8s linear infinite; opacity: 0.1;
 }
 .hi-emoji {

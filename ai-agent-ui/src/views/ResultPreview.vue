@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="app">
     <MainSidebar activeMode="results" :currentAgentId="'clarifier'" :knowledgeMap="{}" />
     <div class="result-page" ref="pageRef">
@@ -246,7 +246,7 @@ const kpis = computed(() => {
     { label: '功能点', value: fn, color: '#4A90D9', icon: 'fas fa-lightbulb', pct: Math.round(fn / max * 100) },
     { label: '技术任务', value: tech, color: '#27AE60', icon: 'fas fa-code', pct: Math.round(tech / max * 100) },
     { label: '质量检查', value: qual, color: '#E67E22', icon: 'fas fa-shield-halved', pct: Math.round(qual / max * 100) },
-    { label: '交付规划', value: plan, color: '#8E44AD', icon: 'fas fa-clipboard-list', pct: Math.round(plan / max * 100) },
+    { label: '交付规划', value: plan, color: '#059669', icon: 'fas fa-clipboard-list', pct: Math.round(plan / max * 100) },
   ]
 })
 
@@ -350,7 +350,7 @@ function openExport(format: 'html' | 'xlsx' | 'md') {
   filter: blur(80px); opacity: 0.15;
 }
 .orb-1 { width: 300px; height: 300px; background: #4A90D9; top: -80px; left: -60px; }
-.orb-2 { width: 250px; height: 250px; background: #8E44AD; bottom: -60px; right: 10%; }
+.orb-2 { width: 250px; height: 250px; background: #059669; bottom: -60px; right: 10%; }
 .orb-3 { width: 200px; height: 200px; background: #E67E22; top: 50%; right: -40px; }
 .rph-content { position: relative; z-index: 1; }
 .rph-breadcrumb {
@@ -549,7 +549,7 @@ function openExport(format: 'html' | 'xlsx' | 'md') {
 .rpeh-visual { position: relative; margin-bottom: 28px; }
 .rpeh-ring {
   width: 140px; height: 140px; border-radius: 50%;
-  background: conic-gradient(from 0deg, #4A90D9, #27AE60, #E67E22, #8E44AD, #4A90D9);
+  background: conic-gradient(from 0deg, #4A90D9, #27AE60, #E67E22, #059669, #4A90D9);
   animation: spin 8s linear infinite; opacity: .15;
 }
 .rpeh-icon {

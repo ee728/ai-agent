@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="msg-renderer">
     <template v-for="(block, idx) in parsedBlocks" :key="idx">
       <!-- 标题 -->
@@ -277,7 +277,7 @@ function copyText(text: string) {
   background: linear-gradient(135deg, #eff6ff, #eef2ff);
 }
 .mr-insight.info {
-  border-left-color: #8b5cf6;
+  border-left-color: #0066ff;
   background: linear-gradient(135deg, #faf5ff, #f5f3ff);
 }
 .mr-insight.success {

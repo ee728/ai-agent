@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <aside class="sidebar" :class="{ collapsed: collapsed }">
     <div class="sidebar-header">
       <button class="toggle-btn" @click="toggleCollapse">
@@ -93,7 +93,7 @@
           <div class="ms-item" style="--c:#4A90D9"><span class="ms-num">{{ stats.functional }}</span><span class="ms-lbl">功能</span></div>
           <div class="ms-item" style="--c:#27AE60"><span class="ms-num">{{ stats.technical }}</span><span class="ms-lbl">任务</span></div>
           <div class="ms-item" style="--c:#E67E22"><span class="ms-num">{{ stats.quality }}</span><span class="ms-lbl">审查</span></div>
-          <div class="ms-item" style="--c:#8E44AD"><span class="ms-num">{{ stats.planning }}</span><span class="ms-lbl">规划</span></div>
+          <div class="ms-item" style="--c:#059669"><span class="ms-num">{{ stats.planning }}</span><span class="ms-lbl">规划</span></div>
         </div>
       </div>
 
@@ -231,7 +231,7 @@ function getAgentName(r?: AgentRole) { return agentStore.getAgent(r!)?.name || '
 }
 .toggle-btn:hover { background: var(--md-sys-color-surface-container-highest); }
 .new-project-btn {
-  background: var(--brand-gradient, linear-gradient(135deg, #6366f1, #8b5cf6));
+  background: var(--brand-accent);
   color: #fff; border: none; cursor: pointer;
   padding: 5px 10px; border-radius: var(--coze-radius-md, 8px); font-size: 12px;
   transition: var(--coze-transition, 0.2s ease);
@@ -253,7 +253,7 @@ function getAgentName(r?: AgentRole) { return agentStore.getAgent(r!)?.name || '
 }
 .ps-new-btn {
   width: 28px; height: 28px; border: none; border-radius: 8px;
-  background: var(--brand-gradient); color: #fff;
+  background: var(--brand-accent); color: #fff;
   font-size: 16px; cursor: pointer; flex-shrink: 0;
 }
 
@@ -336,7 +336,7 @@ function getAgentName(r?: AgentRole) { return agentStore.getAgent(r!)?.name || '
 .btn-view-results {
   width: 100%; padding: 10px; border: none; border-radius: var(--coze-radius-lg, 12px);
   cursor: pointer; font-size: 12px; font-weight: 600;
-  background: var(--brand-gradient, linear-gradient(135deg, #6366f1, #8b5cf6));
+  background: var(--brand-accent);
   color: #fff; transition: var(--coze-transition, 0.2s ease);
   box-shadow: var(--coze-shadow-sm, 0 1px 2px rgba(0,0,0,.04));
 }
