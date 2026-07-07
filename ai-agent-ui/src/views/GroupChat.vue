@@ -510,7 +510,7 @@ onUnmounted(() => { saveHistory() })
 .debate-card.constructive{--card-glow:rgba(39,174,96,.08)}
 .debate-card.adversarial{--card-glow:rgba(230,126,34,.1)}
 .debate-card.synthesis{--card-glow:rgba(142,68,173,.08)}
-.streaming-card{border:1px dashed var(--agent-color,#ff6b6b);border-radius:16px;padding:14px;background:rgba(255,255,255,.6);animation:slideIn .3s ease,borderPulse 2s infinite}
+.streaming-card{border:1px dashed var(--accent);border-radius:16px;padding:14px;background:rgba(255,255,255,.6);animation:slideIn .3s ease,borderPulse 2s infinite}
 
 .dc-avatar-col{display:flex;flex-direction:column;align-items:center;gap:4px;width:52px;flex-shrink:0}
 .dc-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;box-shadow:0 4px 12px rgba(0,0,0,.1)}
@@ -604,7 +604,7 @@ onUnmounted(() => { saveHistory() })
 .btn-start:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 24px rgba(99,102,241,.45)}
 .btn-start:disabled{opacity:.4;cursor:not-allowed}
 .btn-restart,.btn-correct{padding:8px 18px;background:var(--surface-0);border:1px solid var(--border);color:var(--text-2);border-radius:18px;cursor:pointer;font-size:13px;font-weight:500}
-.btn-restart:hover,.btn-correct:hover{border-color:#ff6b6b;color:#ff6b6b}
+.btn-restart:hover,.btn-correct:hover{border-color:var(--accent);color:var(--accent)}
 
 /* ===== 仪表盘 ===== */
 .dash-card{background:var(--surface-0);border-radius:12px;padding:12px 14px;border:1px solid var(--border)}
@@ -630,7 +630,7 @@ onUnmounted(() => { saveHistory() })
 @keyframes pulseBadge{0%,100%{opacity:1}50%{opacity:.5}}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
 @keyframes boltPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
-@keyframes borderPulse{0%,100%{border-color:var(--agent-color,#ff6b6b);box-shadow:0 0 8px rgba(255,107,107,.15)}50%{border-color:transparent;box-shadow:none}}
+@keyframes borderPulse{0%,100%{border-color:var(--accent);box-shadow:0 0 8px rgba(255,107,107,.15)}50%{border-color:transparent;box-shadow:none}}
 @keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.4)}50%{box-shadow:0 0 0 6px rgba(239,68,68,0)}}
-.typewriter-cursor{animation:blink 0.8s step-end infinite;color:var(--agent-color,#ff6b6b);font-weight:700;font-size:16px}
+.typewriter-cursor{animation:blink 0.8s step-end infinite;color:var(--accent);font-weight:700;font-size:16px}
 </style>

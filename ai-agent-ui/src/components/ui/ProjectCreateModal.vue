@@ -116,14 +116,14 @@ async function handleCreate() {
   color: var(--text-1);
   transition: border-color 0.2s;
 }
-.modal-input:focus { outline: none; border-color: #ff6b6b; background: var(--surface-0); }
+.modal-input:focus { outline: none; border-color: var(--accent); background: var(--surface-0); }
 .modal-textarea {
   width: 100%; padding: 10px 14px; border: 1px solid var(--border);
   border-radius: 10px; font-size: 14px; font-family: inherit; resize: vertical;
   background: var(--surface-1);
   color: var(--text-1);
 }
-.modal-textarea:focus { outline: none; border-color: #ff6b6b; background: var(--surface-0); }
+.modal-textarea:focus { outline: none; border-color: var(--accent); background: var(--surface-0); }
 .modal-footer { padding: 16px 24px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px; }
 .btn-cancel {
   padding: 10px 20px; border: 1px solid var(--border);
@@ -133,7 +133,7 @@ async function handleCreate() {
 .btn-cancel:hover { background: var(--surface-2); }
 .btn-create {
   padding: 10px 24px; border: none; border-radius: 12px; cursor: pointer;
-  background: #ff6b6b; color: #fff; font-weight: 600; font-size: 14px;
+  background: var(--accent); color: var(--accent-on); font-weight: 600; font-size: 14px;
   display: flex; align-items: center; gap: 6px;
   box-shadow: 0 2px 8px rgba(255,107,107,.25);
 }

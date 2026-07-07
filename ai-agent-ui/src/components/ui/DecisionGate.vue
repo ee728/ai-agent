@@ -180,7 +180,7 @@ function submitAll() {
 .dg-footer-actions { display: flex; gap: 8px; }
 .dg-submit {
   padding: 10px 24px; border: none; border-radius: 14px; cursor: pointer;
-  background: #ff6b6b; color: #fff; font-weight: 600; font-size: 14px;
+  background: var(--accent); color: var(--accent-on); font-weight: 600; font-size: 14px;
   display: flex; align-items: center; gap: 6px;
 }
 .dg-submit:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(255,107,107,.35); }

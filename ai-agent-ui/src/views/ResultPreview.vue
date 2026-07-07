@@ -533,7 +533,7 @@ function openExport(format: 'html' | 'xlsx' | 'md') {
 .rpeh-visual { position: relative; margin-bottom: 28px; }
 .rpeh-ring {
   width: 140px; height: 140px; border-radius: 50%;
-  background: conic-gradient(from 0deg, #4A90D9, #27AE60, #E67E22, #059669, #4A90D9);
+  background: var(--accent);
   animation: spin 8s linear infinite; opacity: .15;
 }
 .rpeh-icon {
