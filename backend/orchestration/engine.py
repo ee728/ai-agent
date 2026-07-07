@@ -1,4 +1,4 @@
-"""
+﻿"""
 编排引擎 - 议题制会议模式
 
 模拟真实会议：Clarifier(主持人) 先生成议程总表，然后逐类别、逐议题讨论。
@@ -17,6 +17,7 @@ from models.context import (
 from context.manager import ContextManager
 from context.distillation import DistillationEngine
 from agents import ClarifierAgent, DecomposerAgent, ReviewerAgent, PlannerAgent
+from llm.client import LLMClient
 
 
 class OrchestrationEngine:
@@ -37,6 +38,7 @@ class OrchestrationEngine:
 
     async def run_pipeline(
         self, project_id: str, session_id: str,
+        llm: LLMClient | None = None,
         corrections: list | None = None,
     ) -> AsyncGenerator[SSEEvent, None]:
         """议题制会议流：议程 → 逐类逐议题 → 汇总 → 交付"""
@@ -168,7 +170,7 @@ class OrchestrationEngine:
 
         full = ""
         # 直接用 LLM client，限制输出长度
-        llm = self.agents[AgentRole.CLARIFIER].llm
+        llm = self.agents[AgentRole.CLARIFIER]._llm
         messages = [
             {"role": "system", "content": "你是会议主持人。只输出JSON，不要任何其他文字。"},
             {"role": "user", "content": prompt},

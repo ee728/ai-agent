@@ -7,3 +7,6 @@ backend/data/projects/
 backend/data/chroma_db/
 .DS_Store
 *.log
+
+# 运行时 LLM 设置（本地含 API key）
+backend/data/settings.json

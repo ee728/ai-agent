@@ -1,11 +1,12 @@
-"""
+﻿"""
 上下文蒸馏引擎
 当上下文超过阈值（200K tokens）或每轮讨论结束后，将原始对话提炼为结构化摘要
 """
 import json
 from typing import Optional
 
-from llm.client import get_llm_client
+from llm.client import LLMClient, get_llm_client as _get_cached
+from llm.settings import get_settings
 from models.context import AgentRole, RoundSummary
 
 
@@ -13,7 +14,21 @@ class DistillationEngine:
     """上下文蒸馏"""
 
     def __init__(self):
-        self.llm = get_llm_client()
+        self._llm: LLMClient | None = None
+
+    def get_llm(self) -> LLMClient:
+        """按 settings 懒获取 LLMClient；key 未配置时抛异常"""
+        if self._llm is not None:
+            return self._llm
+        s = get_settings()
+        if not s.is_configured():
+            raise RuntimeError('LLM API key not configured. Set it via the UI settings panel.')
+        self._llm = _get_cached(api_key=s.api_key, base_url=s.base_url, model=s.model)
+        return self._llm
+
+    def bind_llm(self, llm: LLMClient) -> None:
+        """路由层直接注入 LLMClient"""
+        self._llm = llm
 
     async def distill_round(
         self,
@@ -48,7 +63,7 @@ class DistillationEngine:
 }}
 ```"""
         try:
-            response = await self.llm.chat_with_system(
+            response = await self.get_llm().chat_with_system(
                 "你是一个专业的技术文档压缩助手。请严格按照JSON格式输出。",
                 prompt,
             )
@@ -104,7 +119,7 @@ class DistillationEngine:
 }}
 ```"""
         try:
-            response = await self.llm.chat_with_system(
+            response = await self.get_llm().chat_with_system(
                 "你是一个专业的技术文档压缩助手。请严格按照JSON格式输出。",
                 prompt,
             )

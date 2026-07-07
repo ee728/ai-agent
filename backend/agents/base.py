@@ -34,7 +34,11 @@ class BaseAgent:
         from llm.client import get_llm_client  # lazy import 避免循环依赖
         if self._llm is None or self._llm.api_key != api_key:
             self._llm = get_llm_client(api_key=api_key, base_url=base_url, model=model)
-        return self._llm
+
+
+    def bind_llm(self, llm_client) -> None:
+        """路由层在请求开始时直接注入 LLMClient 实例；优先于 get_llm() 的按 key 缓存路径"""
+        self._llm = llm_client
 
     @property
     def retriever(self):

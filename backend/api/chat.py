@@ -1,12 +1,14 @@
-"""聊天API - 1对1对话（SSE流式）"""
+﻿"""聊天API - 1对1对话（SSE流式）"""
 import json, uuid, asyncio
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, HTTPException, Request, Depends
 from sse_starlette.sse import EventSourceResponse
 
 from models.chat import ChatRequest, SSEEvent
 from models.context import AgentRole, Conclusion
 from context.manager import ContextManager
 from agents import ClarifierAgent, DecomposerAgent, ReviewerAgent, PlannerAgent
+from llm.client import LLMClient
+from api.llm_settings import get_current_llm
 
 router = APIRouter(prefix="/api/v1/chat", tags=["chat"])
 
@@ -46,7 +48,7 @@ async def send_message(req: ChatRequest):
 
 
 @router.get("/stream/{session_id}")
-async def stream_chat(session_id: str, request: Request):
+async def stream_chat(session_id: str, request: Request, llm: LLMClient = Depends(get_current_llm)):
     """SSE流式聊天 - 使用存储的消息"""
     pending = _pending_messages.pop(session_id, None)
     if not pending:
@@ -66,6 +68,8 @@ async def stream_chat(session_id: str, request: Request):
     if not agent:
         raise HTTPException(500, "Agent not initialized")
 
+    agent.bind_llm(llm)  # 注入当前请求的 LLMClient（来自 settings）
+
     async def event_generator():
         # 组装上下文
         context = ""
@@ -74,7 +78,6 @@ async def stream_chat(session_id: str, request: Request):
             if mode == "one-on-one":
                 history = _context_manager.get_agent_private_history(project_id, agent_role_str)
                 base_ctx = _context_manager.assemble_group_context(project_id, role, 1)
-                # 1v1模式：项目信息作为背景，Agent应直接回答用户问题
                 context = "【1v1对话模式】以下项目信息仅作为背景参考。请直接回答用户的问题，不要进行全量需求分析。\n\n" + base_ctx
             else:
                 context = _context_manager.assemble_group_context(project_id, role, 1)
@@ -100,7 +103,6 @@ async def stream_chat(session_id: str, request: Request):
         except Exception as e:
             yield {"event": "error", "data": json.dumps({"error": str(e)})}
 
-        # 保存到 Agent 私有历史
         if _context_manager and mode == "one-on-one" and full_response:
             from datetime import datetime
             _context_manager.append_to_agent_history(project_id, agent_role_str, {

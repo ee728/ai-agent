@@ -1,4 +1,4 @@
-"""
+﻿"""
 群策 - FastAPI 入口
 """
 import sys
@@ -26,12 +26,18 @@ from api.group import router as group_router, init_group_api
 from api.context import router as context_router, init_context_api
 from api.project import router as project_router, init_project_api
 from api.export import router as export_router, init_export_api
+from api.llm_settings import router as llm_settings_router
+from llm.settings import load_settings_from_disk
 
 init_chat_api(context_manager)
 init_group_api(context_manager)
 init_context_api(context_manager)
 init_project_api(context_manager)
 init_export_api(context_manager)
+
+# 启动前预加载 LLM settings
+_initial = load_settings_from_disk()
+print('[启动] LLM settings:', _initial.to_dict())
 
 # 创建 FastAPI 应用
 app = FastAPI(
@@ -55,6 +61,7 @@ app.include_router(group_router)
 app.include_router(context_router)
 app.include_router(project_router)
 app.include_router(export_router)
+app.include_router(llm_settings_router)
 
 
 @app.get("/")
