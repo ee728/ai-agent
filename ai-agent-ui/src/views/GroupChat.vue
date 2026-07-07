@@ -25,12 +25,8 @@
 
       <!-- 未开始时的空状态 -->
       <div v-if="!isRunning && !isComplete && discussionItems.length === 0" class="group-empty">
-        <div class="ge-icon">🏛️</div>
         <h2>多 Agent 协同讨论</h2>
         <p>点击下方"开始工作"，四个 AI Agent 将按议题制流程展开讨论</p>
-        <div class="ge-agents">
-          <span v-for="role in allAgentRoles" :key="role" class="ge-agent-dot" :style="{background:getAgentColor(role)}"></span>
-        </div>
       </div>
 
       <div class="discussion-messages" ref="discussionRef" v-else>
@@ -481,10 +477,10 @@ onUnmounted(() => { saveHistory() })
 .group-chat{display:flex;height:100%;overflow:hidden;background:#f8f9fb;width:100%}
 .discussion-panel{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0;height:100%;width:100%}
 /* 项目切换条 */
-.gp-project-bar{display:flex;gap:6px;padding:8px 16px;background:var(--md-sys-color-surface);border-bottom:1px solid var(--md-sys-color-outline-variant);flex-shrink:0}
-.gp-select{flex:1;padding:6px 10px;border-radius:8px;border:1px solid var(--md-sys-color-outline-variant);background:var(--md-sys-color-surface);font-size:12px;color:var(--md-sys-color-on-surface)}
-.gp-new-btn{width:28px;height:28px;border:none;border-radius:8px;background:var(--brand-accent);color:#fff;font-size:16px;cursor:pointer;flex-shrink:0}
-.side-panel{width:280px;flex-shrink:0;padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;border-left:1px solid var(--md-sys-color-outline-variant);height:100%;background:var(--md-sys-color-surface-container)}
+.gp-project-bar{display:flex;gap:6px;padding:8px 16px;background:var(--surface-0);border-bottom:1px solid var(--border);flex-shrink:0}
+.gp-select{flex:1;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface-0);font-size:12px;color:var(--text-1)}
+.gp-new-btn{width:28px;height:28px;border:none;border-radius:8px;background:var(--accent);color:#fff;font-size:16px;cursor:pointer;flex-shrink:0}
+.side-panel{width:280px;flex-shrink:0;padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;border-left:1px solid var(--border);height:100%;background:var(--surface-1)}
 
 /* ===== 未开始空状态 ===== */
 .group-empty {
@@ -525,14 +521,14 @@ onUnmounted(() => { saveHistory() })
 .dc-body{flex:1;min-width:0}
 .dc-header{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .dc-name{font-weight:700;font-size:15px}
-.dc-round-badge{font-size:10px;background:var(--md-sys-color-surface-container-highest);padding:2px 8px;border-radius:8px;color:var(--md-sys-color-on-surface-variant)}
+.dc-round-badge{font-size:10px;background:var(--surface-2);padding:2px 8px;border-radius:8px;color:var(--text-2)}
 
 /* ===== 洞察卡片 ===== */
 .insight-chip {
   display: flex; align-items: flex-start; gap: 10px;
   padding: 11px 15px; border-radius: 12px;
   font-size: 13px; line-height: 1.65; margin-bottom: 7px;
-  background: var(--md-sys-color-surface);
+  background: var(--surface-0);
   box-shadow: 0 1px 3px rgba(0,0,0,.03);
   transition: all .25s;
   border: 1px solid transparent;
@@ -543,39 +539,39 @@ onUnmounted(() => { saveHistory() })
 }
 /* 高亮类 (带颜色条) */
 .insight-chip.highlight {
-  background: linear-gradient(135deg, #fffbeb, #fff7ed);
+  background: var(--surface-1);
   border-left: 4px solid #f59e0b;
 }
 .insight-chip.task {
-  background: linear-gradient(135deg, #fef2f2 0%, #fff7ed 100%);
+  background: var(--surface-1);
   border-left: 4px solid #ef4444;
 }
 .insight-chip.key {
-  background: linear-gradient(135deg, #eff6ff, #eef2ff);
+  background: var(--surface-1);
   border-left: 4px solid #3b82f6;
 }
 .insight-chip.heading {
-  background: linear-gradient(135deg, #faf5ff, #f5f3ff);
+  background: var(--surface-1);
   font-weight: 700; font-size: 14px; padding: 14px 18px;
   border-left: 4px solid #a855f7;
   letter-spacing: 0.01em;
 }
 .insight-chip.success {
-  background: linear-gradient(135deg, #f0fdf4, #ecfdf5);
+  background: var(--surface-1);
   border-left: 4px solid #22c55e;
 }
 .insight-chip.list {
   background: transparent;
   border: none; box-shadow: none;
   padding: 3px 15px; font-size: 13px;
-  color: var(--md-sys-color-on-surface-variant);
+  color: var(--text-2);
 }
 .insight-chip.raw {
   background: color-mix(in srgb, var(--c) 5%, #fff);
   border: 1px solid color-mix(in srgb, var(--c) 15%, transparent);
 }
 .ic-icon { flex-shrink: 0; font-size: 16px; margin-top: 1px; }
-.ic-text { color: var(--md-sys-color-on-surface); line-height: 1.6; }
+.ic-text { color: var(--text-1); line-height: 1.6; }
 
 /* ===== 不同 Agent 的卡片微调 ===== */
 .debate-card.constructive .insight-chip {
@@ -599,31 +595,31 @@ onUnmounted(() => { saveHistory() })
 .atk-body{flex:1}
 .atk-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
 .atk-severity{font-size:13px;font-weight:700}
-.atk-agent{font-size:10px;color:var(--md-sys-color-on-surface-variant);background:var(--md-sys-color-surface);padding:2px 8px;border-radius:6px}
-.atk-text{font-size:12px;color:var(--md-sys-color-on-surface);line-height:1.5}
+.atk-agent{font-size:10px;color:var(--text-2);background:var(--surface-0);padding:2px 8px;border-radius:6px}
+.atk-text{font-size:12px;color:var(--text-1);line-height:1.5}
 
 /* ===== 操作栏 ===== */
-.discussion-actions{padding:12px 24px;border-top:1px solid var(--md-sys-color-outline-variant);display:flex;gap:8px;align-items:center;flex-shrink:0;background:var(--md-sys-color-surface)}
-.btn-start{padding:10px 28px;background:var(--brand-accent);color:#fff;border:none;border-radius:var(--coze-radius-lg,12px);cursor:pointer;font-weight:700;font-size:14px;box-shadow:0 4px 16px rgba(99,102,241,.3);transition:var(--coze-transition,.2s ease)}
+.discussion-actions{padding:12px 24px;border-top:1px solid var(--border);display:flex;gap:8px;align-items:center;flex-shrink:0;background:var(--surface-0)}
+.btn-start{padding:10px 28px;background:var(--accent);color:#fff;border:none;border-radius:var(--coze-radius-lg,12px);cursor:pointer;font-weight:700;font-size:14px;box-shadow:0 4px 16px rgba(99,102,241,.3);transition:var(--coze-transition,.2s ease)}
 .btn-start:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 24px rgba(99,102,241,.45)}
 .btn-start:disabled{opacity:.4;cursor:not-allowed}
-.btn-restart,.btn-correct{padding:8px 18px;background:var(--md-sys-color-surface);border:1px solid var(--md-sys-color-outline-variant);color:var(--md-sys-color-on-surface-variant);border-radius:18px;cursor:pointer;font-size:13px;font-weight:500}
+.btn-restart,.btn-correct{padding:8px 18px;background:var(--surface-0);border:1px solid var(--border);color:var(--text-2);border-radius:18px;cursor:pointer;font-size:13px;font-weight:500}
 .btn-restart:hover,.btn-correct:hover{border-color:#ff6b6b;color:#ff6b6b}
 
 /* ===== 仪表盘 ===== */
-.dash-card{background:var(--md-sys-color-surface);border-radius:12px;padding:12px 14px;border:1px solid var(--md-sys-color-outline-variant)}
-.dash-card h3{font-size:13px;margin-bottom:8px;display:flex;align-items:center;gap:6px;color:var(--md-sys-color-on-surface)}
+.dash-card{background:var(--surface-0);border-radius:12px;padding:12px 14px;border:1px solid var(--border)}
+.dash-card h3{font-size:13px;margin-bottom:8px;display:flex;align-items:center;gap:6px;color:var(--text-1)}
 .agent-row{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12px}
-.agent-row.speaking{background:var(--md-sys-color-surface-container-highest);margin:0 -8px;padding:5px 8px;border-radius:8px}
-.ar-dot{width:6px;height:6px;border-radius:50%;background:var(--md-sys-color-outline-variant)}
+.agent-row.speaking{background:var(--surface-2);margin:0 -8px;padding:5px 8px;border-radius:8px}
+.ar-dot{width:6px;height:6px;border-radius:50%;background:var(--border)}
 .agent-row.speaking .ar-dot{background:var(--c);animation:pulseGlow 1s infinite}
 .agent-row.done .ar-dot{background:var(--c)}
-.ar-name{flex:1;font-weight:500;color:var(--md-sys-color-on-surface)}
+.ar-name{flex:1;font-weight:500;color:var(--text-1)}
 .ar-state{font-size:11px}
 .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.sg-item{text-align:center;padding:8px;background:var(--md-sys-color-surface-container);border-radius:8px}
+.sg-item{text-align:center;padding:8px;background:var(--surface-1);border-radius:8px}
 .sg-num{font-size:22px;font-weight:700;color:var(--c);display:block}
-.sg-lbl{font-size:10px;color:var(--md-sys-color-on-surface-variant)}
+.sg-lbl{font-size:10px;color:var(--text-2)}
 
 :root{--clarifier:#4A90D9;--decomposer:#27AE60;--reviewer:#E67E22;--planner:#059669}
 

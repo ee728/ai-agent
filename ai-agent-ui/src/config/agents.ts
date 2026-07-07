@@ -60,3 +60,11 @@ export const agents: Agent[] = [
 ]
 
 export const defaultAgentId = 'clarifier'
+
+// Soft backgrounds derived from primaryColor (5% alpha) for hover/active states
+export const agentSoftColors: Record<string, string> = {
+  clarifier: 'rgba(74, 144, 217, 0.08)',
+  decomposer: 'rgba(39, 174, 96, 0.08)',
+  reviewer: 'rgba(230, 126, 34, 0.08)',
+  planner: 'rgba(5, 150, 105, 0.08)',
+}

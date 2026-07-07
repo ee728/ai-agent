@@ -1,42 +1,34 @@
 ﻿<template>
   <div class="hero">
-    <div class="hero-icon">
-      <div class="hi-ring"></div>
-      <span class="hi-emoji">⚡</span>
-    </div>
-
-    <div class="hero-title-block">
-      <h1 class="ht-main">
-        <span v-for="(c,i) in '多 Agent 协作'.split('')" :key="i" class="ht-char" :style="{animationDelay: i*60+'ms'}">{{c}}</span>
-      </h1>
-      <div class="ht-divider"><span></span></div>
-      <p class="ht-sub">产品需求落地平台</p>
-    </div>
-
+    <h1 class="hero-title">多 Agent 协作</h1>
+    <p class="hero-sub">产品需求落地平台</p>
     <p class="hero-desc">
       四位 AI Agent 各司其职、相互质询，将模糊需求逐条分析为可执行开发任务包
     </p>
 
-    <div class="hero-actions">
-      <button class="ha-btn" @click="handleStart">
-        <i class="fas fa-wand-magic-sparkles"></i> 开始分析
-      </button>
-    </div>
+    <button class="hero-cta" @click="handleStart">
+      <i class="fas fa-wand-magic-sparkles"></i>
+      开始分析
+    </button>
 
-    <div class="agent-lineup">
-      <div v-for="agent in agents" :key="agent.id" class="al-card" :style="{ '--c': agent.primaryColor }">
-        <div class="alc-avatar" :style="{ background: agent.primaryColor }">
+    <div class="agent-grid">
+      <div v-for="agent in agents" :key="agent.id"
+           class="ag-card"
+           :style="{ '--c': agent.primaryColor, '--c-soft': agentSoftColors[agent.id] }">
+        <div class="agc-icon" :style="{ background: agent.primaryColor }">
           <i :class="agent.icon"></i>
         </div>
-        <span class="alc-name">{{ agent.name }}</span>
-        <span class="alc-role">{{ agent.description }}</span>
+        <div class="agc-text">
+          <span class="agc-name">{{ agent.name }}</span>
+          <span class="agc-role">{{ agent.description }}</span>
+        </div>
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { agents } from '../../config/agents'
+import { agents, agentSoftColors } from '../../config/agents'
 
 const emit = defineEmits<{ (e: 'new-project'): void }>()
 
@@ -48,47 +40,52 @@ function handleStart() {
 <style scoped>
 .hero {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-align: center; padding: 32px 32px 48px; max-width: 680px; margin: 0 auto;
-  opacity: 1 !important;
+  text-align: center; padding: 48px 32px; max-width: 720px; margin: 0 auto;
+  gap: 16px;
 }
-.hero-icon { position: relative; margin-bottom: 28px; }
-.hi-ring {
-  width: 80px; height: 80px; border-radius: 50%;
-  background: conic-gradient(from 0deg, #4A90D9, #27AE60, #E67E22, #059669, #4A90D9);
-  animation: spin 8s linear infinite; opacity: 0.1;
+
+.hero-title {
+  font-size: 32px; font-weight: 700; color: var(--text-1);
+  letter-spacing: -0.02em; margin: 0;
 }
-.hi-emoji {
-  position: absolute; inset: 0; display: flex;
-  align-items: center; justify-content: center; font-size: 34px;
+.hero-sub {
+  font-size: 16px; font-weight: 500; color: var(--text-2); margin: 0;
 }
-.hero-title-block { margin-bottom: 14px; }
-.ht-main { font-size: 32px; font-weight: 800; color: #111827; margin: 0; }
-.ht-char { display: inline-block; opacity: 0; animation: charPop 0.4s ease forwards; }
-@keyframes charPop {
-  0% { opacity: 0; transform: translateY(20px) scale(0.5); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
+.hero-desc {
+  font-size: 14px; color: var(--text-2); line-height: 1.6;
+  max-width: 65ch; margin: 8px 0 16px;
 }
-.ht-divider { display: flex; justify-content: center; margin: 12px 0; }
-.ht-divider span { display: block; width: 48px; height: 3px; background: #d1d5db; border-radius: 2px; }
-.ht-sub { font-size: 17px; font-weight: 500; color: #4b5563; margin: 0; }
-.hero-desc { font-size: 13px; color: #9ca3af; line-height: 1.7; max-width: 440px; margin: 0 0 28px; }
-.hero-actions { margin-bottom: 40px; }
-.ha-btn {
-  padding: 13px 36px; border: none; border-radius: 12px; cursor: pointer;
-  font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;
-  transition: all 0.2s ease; background: #1f2937; color: #fff;
-  box-shadow: 0 2px 8px rgba(0,0,0,.1);
+.hero-cta {
+  padding: 10px 20px; border: 1px solid var(--accent); border-radius: var(--radius-md);
+  background: var(--accent); color: var(--accent-on);
+  font: inherit; font-size: 14px; font-weight: 500;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+  transition: background var(--transition-fast);
 }
-.ha-btn:hover { background: #111827; transform: translateY(-1px); }
-.agent-lineup { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
-.al-card {
-  display: flex; flex-direction: column; align-items: center; gap: 4px;
-  padding: 16px 20px; border-radius: 14px; background: #fff;
-  border: 1px solid #e5e7eb; min-width: 88px;
+.hero-cta:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+.agent-grid {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px; width: 100%; max-width: 640px; margin-top: 32px;
 }
-.al-card:hover { border-color: var(--c); transform: translateY(-2px); }
-.alc-avatar { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 18px; }
-.alc-name { font-size: 13px; font-weight: 600; color: #1f2937; }
-.alc-role { font-size: 10px; color: #9ca3af; line-height: 1.3; }
-@keyframes spin { to { transform: rotate(360deg); } }
+.ag-card {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px; border-radius: var(--radius-md);
+  background: var(--surface-0); border: 1px solid var(--border);
+  text-align: left; transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+.ag-card:hover {
+  border-color: var(--c);
+  background: var(--c-soft);
+}
+/* 不规则：第一个 card 占满整行 */
+.ag-card:nth-child(1) { grid-column: 1 / -1; }
+.agc-icon {
+  width: 36px; height: 36px; border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 16px; flex-shrink: 0;
+}
+.agc-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.agc-name { font-size: 14px; font-weight: 600; color: var(--text-1); }
+.agc-role { font-size: 12px; color: var(--text-2); line-height: 1.4; }
 </style>
