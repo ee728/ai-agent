@@ -1,13 +1,12 @@
-/**
- * API客户端 - HTTP + SSE
+﻿/**
+ * API客户端 - HTTP + SSE（统一经由 apiFetch，自动拦截 401）
  */
 import type { AgentRole, ProjectContext, Correction } from '../types'
-
-const BASE_URL = import.meta.env.VITE_API_BASE || ''
+import { apiFetch } from './fetcher'
 
 // ===== 项目 =====
 export async function createProject(name: string, requirement: string, domain = 'ethercat') {
-  const res = await fetch(`${BASE_URL}/api/v1/project/create`, {
+  const res = await apiFetch('/api/v1/project/create', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ name, requirement, domain }),
@@ -16,17 +15,17 @@ export async function createProject(name: string, requirement: string, domain = 
 }
 
 export async function getProject(projectId: string): Promise<ProjectContext> {
-  const res = await fetch(`${BASE_URL}/api/v1/project/${projectId}`)
+  const res = await apiFetch(`/api/v1/project/${projectId}`)
   return res.json()
 }
 
 export async function getProjectContext(projectId: string) {
-  const res = await fetch(`${BASE_URL}/api/v1/context/${projectId}`)
+  const res = await apiFetch(`/api/v1/context/${projectId}`)
   return res.json()
 }
 
 export async function confirmConclusion(projectId: string, conclusionId: string) {
-  const res = await fetch(`${BASE_URL}/api/v1/context/${projectId}/conclusion/confirm?conclusion_id=${conclusionId}`, {
+  const res = await apiFetch(`/api/v1/context/${projectId}/conclusion/confirm?conclusion_id=${conclusionId}`, {
     method: 'POST',
   })
   return res.json()
@@ -34,7 +33,7 @@ export async function confirmConclusion(projectId: string, conclusionId: string)
 
 // ===== 导出 =====
 export function getExportUrl(projectId: string, format: 'html' | 'xlsx' | 'md') {
-  return `${BASE_URL}/api/v1/export/${projectId}/${format}`
+  return `/api/v1/export/${projectId}/${format}`
 }
 
 // ===== SSE流式（1对1聊天） =====
@@ -45,7 +44,7 @@ export async function streamChat(
   onEvent: (event: string, data: any) => void,
   onError: (err: Event) => void,
 ) {
-  const sendRes = await fetch(`${BASE_URL}/api/v1/chat/send`, {
+  const sendRes = await apiFetch('/api/v1/chat/send', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ project_id: projectId, agent_role: agentRole, message, mode: 'one-on-one' }),
@@ -54,7 +53,7 @@ export async function streamChat(
   const { stream_url } = await sendRes.json()
 
   let abortController = new AbortController()
-  fetch(`${BASE_URL}${stream_url}`, { signal: abortController.signal })
+  apiFetch(stream_url, { signal: abortController.signal })
     .then(async response => {
       if (!response.ok) throw new Error(`HTTP ${response.status}`)
       const reader = response.body?.getReader()
@@ -94,8 +93,7 @@ export function streamGroupChat(
   onEvent: (event: string, data: any) => void,
   onError: (err: Event) => void,
 ) {
-  const url = `${BASE_URL}/api/v1/group/start`
-  return _sseConnect(url, { project_id: projectId }, onEvent, onError)
+  return _sseConnect('/api/v1/group/start', { project_id: projectId }, onEvent, onError)
 }
 
 export function streamGroupCorrect(
@@ -104,8 +102,7 @@ export function streamGroupCorrect(
   onEvent: (event: string, data: any) => void,
   onError: (err: Event) => void,
 ) {
-  const url = `${BASE_URL}/api/v1/group/correct`
-  return _sseConnect(url, { project_id: projectId, corrections }, onEvent, onError)
+  return _sseConnect('/api/v1/group/correct', { project_id: projectId, corrections }, onEvent, onError)
 }
 
 function _sseConnect(
@@ -116,7 +113,7 @@ function _sseConnect(
 ) {
   let abortController = new AbortController()
 
-  fetch(url, {
+  apiFetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),

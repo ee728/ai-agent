@@ -110,6 +110,11 @@
         <i class="fas fa-info-circle"></i> 讨论完成后可查看和导出交付包
       </p>
     </div>
+
+    <button class="settings-btn" @click="window.dispatchEvent(new CustomEvent('qunce:open-settings'))" title="LLM 设置">
+      <i class="fas fa-gear"></i>
+      <span v-if="!collapsed">设置</span>
+    </button>
   </aside>
 </template>
 
@@ -153,6 +158,7 @@ const emit = defineEmits<{
   (e: 'select-agent', id: string): void
   (e: 'upload-knowledge', agentId: string, content: string): void
   (e: 'new-project'): void
+  (e: 'open-settings'): void
 }>()
 
 const collapsed = ref(props.collapsed ?? false)  // 从父组件读取初始状态
@@ -346,4 +352,21 @@ function getAgentName(r?: AgentRole) { return agentStore.getAgent(r!)?.name || '
 
 @keyframes pulseGlow { 0%,100% { box-shadow: 0 0 0 0 rgba(239,68,68,.4) } 50% { box-shadow: 0 0 0 6px rgba(239,68,68,0) } }
 @keyframes pulseRing { 0%,100% { box-shadow: 0 0 0 0 var(--c) } 50% { box-shadow: 0 0 0 4px transparent } }
+
+.settings-btn {
+  margin: 8px;
+  padding: 9px 12px;
+  display: flex; align-items: center; gap: 10px;
+  background: transparent;
+  border: 1px solid var(--md-sys-color-outline-variant, #e4e4e7);
+  border-radius: 8px;
+  color: var(--md-sys-color-on-surface-variant, #52525b);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.settings-btn:hover { background: var(--md-sys-color-surface-container, #fafafa); color: var(--md-sys-color-on-surface, #09090b); }
+.settings-btn i { font-size: 14px; }
+
 </style>
