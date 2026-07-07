@@ -121,25 +121,25 @@ watch(activeCatIdx, (idx) => {
 <style scoped>
 .agenda-tree {
   display: flex; flex-direction: column; height: 100%;
-  background: var(--md-sys-color-surface-container, #fff);
+  background: var(--surface-0);
   border-radius: var(--coze-radius-xl, 16px);
-  border: 1px solid var(--md-sys-color-outline-variant, #e5e7eb);
+  border: 1px solid var(--border);
   overflow: hidden;
 }
 .at-header {
   display: flex; justify-content: space-between; align-items: center;
-  padding: 14px 16px; border-bottom: 1px solid var(--md-sys-color-outline-variant, #e5e7eb);
+  padding: 14px 16px; border-bottom: 1px solid var(--border);
   flex-shrink: 0;
 }
 .at-header h3 {
   font-size: 14px; font-weight: 700; margin: 0;
   display: flex; align-items: center; gap: 8px;
-  color: var(--md-sys-color-on-surface);
+  color: var(--text-1);
 }
 .at-progress {
   font-size: 12px; font-weight: 700;
-  color: var(--brand-accent, #0066ff);
-  background: color-mix(in srgb, var(--brand-accent, #0066ff) 10%, transparent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
   padding: 2px 10px; border-radius: 10px;
 }
 
@@ -153,27 +153,27 @@ watch(activeCatIdx, (idx) => {
   overflow: hidden; transition: all 0.2s ease;
 }
 .at-category.active {
-  background: color-mix(in srgb, var(--brand-accent, #0066ff) 5%, transparent);
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
 }
 .atc-header {
   display: flex; align-items: center; gap: 8px;
   padding: 10px 12px; cursor: pointer;
   transition: background 0.15s; border-radius: var(--coze-radius-lg, 12px);
 }
-.atc-header:hover { background: var(--md-sys-color-surface-container-highest); }
+.atc-header:hover { background: var(--surface-2); }
 .atc-arrow {
-  width: 18px; font-size: 10px; color: var(--md-sys-color-on-surface-variant);
+  width: 18px; font-size: 10px; color: var(--text-2);
   flex-shrink: 0; display: flex; justify-content: center;
 }
 .atc-info { flex: 1; min-width: 0; }
-.atc-name { font-size: 13px; font-weight: 600; color: var(--md-sys-color-on-surface); display: block; }
-.atc-count { font-size: 10px; color: var(--md-sys-color-on-surface-variant); }
+.atc-name { font-size: 13px; font-weight: 600; color: var(--text-1); display: block; }
+.atc-count { font-size: 10px; color: var(--text-2); }
 .atc-bar {
-  width: 48px; height: 3px; background: var(--md-sys-color-outline-variant);
+  width: 48px; height: 3px; background: var(--border);
   border-radius: 2px; overflow: hidden; flex-shrink: 0;
 }
 .atc-bar-fill {
-  height: 100%; background: var(--brand-accent, #0066ff);
+  height: 100%; background: var(--accent);
   border-radius: 2px; transition: width 0.5s ease;
 }
 
@@ -187,7 +187,7 @@ watch(activeCatIdx, (idx) => {
   padding: 7px 10px; border-radius: var(--coze-radius-md, 8px);
   font-size: 12px; transition: all 0.2s ease;
 }
-.att-item:hover { background: var(--md-sys-color-surface-container-highest); }
+.att-item:hover { background: var(--surface-2); }
 .att-item.active {
   background: color-mix(in srgb, var(--c) 12%, transparent);
   font-weight: 600;
@@ -201,17 +201,17 @@ watch(activeCatIdx, (idx) => {
 }
 .att-dot {
   width: 8px; height: 8px; border-radius: 50%;
-  background: var(--md-sys-color-outline-variant);
+  background: var(--border);
 }
 .att-item.resolved .att-status { color: #22c55e; font-size: 14px; }
 .att-item.active .att-status { color: var(--c); }
 .att-spinner {
   width: 14px; height: 14px; border-radius: 50%;
-  border: 2px solid var(--md-sys-color-outline-variant);
+  border: 2px solid var(--border);
   border-top-color: var(--c);
   animation: spin 0.8s linear infinite;
 }
-.att-name { flex: 1; color: var(--md-sys-color-on-surface); line-height: 1.4; }
+.att-name { flex: 1; color: var(--text-1); line-height: 1.4; }
 
 @keyframes spin { to { transform: rotate(360deg); } }
 </style>

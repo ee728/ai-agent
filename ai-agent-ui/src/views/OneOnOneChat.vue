@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="app">
     <MainSidebar
       v-model:collapsed="sidebarCollapsed"
@@ -112,6 +112,6 @@ onUnmounted(() => { if (_abort) _abort() })
 </script>
 
 <style scoped>
-.app { display: flex; height: 100vh; width: 100vw; background: var(--md-sys-color-surface); overflow: hidden; }
-.main-content { flex: 1; min-width: 0; background: var(--md-sys-color-surface); }
+.app { display: flex; height: 100vh; width: 100vw; background: var(--surface-0); overflow: hidden; }
+.main-content { flex: 1; min-width: 0; background: var(--surface-0); }
 </style>

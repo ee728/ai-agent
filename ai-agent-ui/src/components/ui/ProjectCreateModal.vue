@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div v-if="visible" class="modal-overlay" @click.self="$emit('close')">
     <div class="modal">
       <div class="modal-header">
@@ -89,48 +89,48 @@ async function handleCreate() {
   animation: fadeIn 0.3s ease;
 }
 .modal {
-  width: 560px; max-height: 85vh; background: var(--md-sys-color-surface);
+  width: 560px; max-height: 85vh; background: var(--surface-0);
   border-radius: 20px; box-shadow: var(--md-sys-elevation-3);
   display: flex; flex-direction: column; overflow: hidden;
   animation: slideUp 0.35s ease;
 }
 .modal-header {
-  padding: 24px 24px 16px; border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  padding: 24px 24px 16px; border-bottom: 1px solid var(--border);
   position: relative;
 }
-.modal-header h2 { font-size: 18px; margin: 0 0 4px; color: var(--md-sys-color-on-surface); display: flex; align-items: center; gap: 8px; }
-.modal-header p { font-size: 13px; color: var(--md-sys-color-on-surface-variant); margin: 0; }
+.modal-header h2 { font-size: 18px; margin: 0 0 4px; color: var(--text-1); display: flex; align-items: center; gap: 8px; }
+.modal-header p { font-size: 13px; color: var(--text-2); margin: 0; }
 .modal-close {
   position: absolute; top: 12px; right: 12px;
   background: none; border: none; cursor: pointer;
-  font-size: 16px; color: var(--md-sys-color-on-surface-variant);
+  font-size: 16px; color: var(--text-2);
   padding: 4px 8px; border-radius: 6px;
 }
-.modal-close:hover { background: var(--md-sys-color-surface-container-highest); }
+.modal-close:hover { background: var(--surface-2); }
 .modal-body { padding: 16px 24px; display: flex; flex-direction: column; gap: 6px; flex: 1; overflow-y: auto; }
-.field-label { font-size: 12px; font-weight: 600; color: var(--md-sys-color-on-surface); margin-top: 4px; }
+.field-label { font-size: 12px; font-weight: 600; color: var(--text-1); margin-top: 4px; }
 .modal-input {
-  width: 100%; padding: 10px 14px; border: 1px solid var(--md-sys-color-outline-variant);
+  width: 100%; padding: 10px 14px; border: 1px solid var(--border);
   border-radius: 10px; font-size: 14px; font-family: inherit;
-  background: var(--md-sys-color-surface-container);
-  color: var(--md-sys-color-on-surface);
+  background: var(--surface-1);
+  color: var(--text-1);
   transition: border-color 0.2s;
 }
-.modal-input:focus { outline: none; border-color: #ff6b6b; background: var(--md-sys-color-surface); }
+.modal-input:focus { outline: none; border-color: #ff6b6b; background: var(--surface-0); }
 .modal-textarea {
-  width: 100%; padding: 10px 14px; border: 1px solid var(--md-sys-color-outline-variant);
+  width: 100%; padding: 10px 14px; border: 1px solid var(--border);
   border-radius: 10px; font-size: 14px; font-family: inherit; resize: vertical;
-  background: var(--md-sys-color-surface-container);
-  color: var(--md-sys-color-on-surface);
+  background: var(--surface-1);
+  color: var(--text-1);
 }
-.modal-textarea:focus { outline: none; border-color: #ff6b6b; background: var(--md-sys-color-surface); }
-.modal-footer { padding: 16px 24px; border-top: 1px solid var(--md-sys-color-outline-variant); display: flex; justify-content: flex-end; gap: 10px; }
+.modal-textarea:focus { outline: none; border-color: #ff6b6b; background: var(--surface-0); }
+.modal-footer { padding: 16px 24px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px; }
 .btn-cancel {
-  padding: 10px 20px; border: 1px solid var(--md-sys-color-outline-variant);
+  padding: 10px 20px; border: 1px solid var(--border);
   border-radius: 12px; cursor: pointer; font-size: 14px;
-  background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface-variant);
+  background: var(--surface-0); color: var(--text-2);
 }
-.btn-cancel:hover { background: var(--md-sys-color-surface-container-highest); }
+.btn-cancel:hover { background: var(--surface-2); }
 .btn-create {
   padding: 10px 24px; border: none; border-radius: 12px; cursor: pointer;
   background: #ff6b6b; color: #fff; font-weight: 600; font-size: 14px;

@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="input-area">
     <input
       type="file"
@@ -70,21 +70,21 @@ const send = () => {
 <style scoped>
 /* 保留原始尺寸：内边距、字体大小等不变 */
 .input-area {
-  background: var(--md-sys-color-surface-container-high);
+  background: var(--surface-2);
   border-radius: 40px;
   padding: 6px 6px 6px 20px;
   display: flex;
   align-items: center;
   gap: 6px;
-  border: 1px solid var(--md-sys-color-outline-variant);
+  border: 1px solid var(--border);
   box-shadow: var(--md-sys-elevation-1);
   transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
   flex-shrink: 0;
 }
 .input-area:focus-within {
-  border-color: var(--md-sys-color-primary);
+  border-color: var(--accent);
   box-shadow: 0 0 0 2px rgba(103, 80, 164, 0.2), var(--md-sys-elevation-2);
-  background: var(--md-sys-color-surface);
+  background: var(--surface-0);
 }
 .input-area input {
   flex: 1;
@@ -93,13 +93,13 @@ const send = () => {
   padding: 12px 0;
   font-size: 15px;
   font-weight: 500;
-  color: var(--md-sys-color-on-surface);
+  color: var(--text-1);
   outline: none;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Geist', sans-serif;
   min-width: 0;
 }
 .input-area input::placeholder {
-  color: var(--md-sys-color-on-surface-variant);
+  color: var(--text-2);
   font-weight: 400;
 }
 .input-area button {
@@ -132,15 +132,15 @@ const send = () => {
 }
 .input-area .upload-btn {
   background: transparent;
-  color: var(--md-sys-color-on-surface-variant);
+  color: var(--text-2);
   box-shadow: none;
   width: 40px;
   height: 40px;
   font-size: 20px;
 }
 .input-area .upload-btn:hover {
-  background: var(--md-sys-color-surface-container-highest);
-  color: var(--md-sys-color-on-surface);
+  background: var(--surface-2);
+  color: var(--text-1);
   transform: scale(1.1);
 }
 </style>

@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="chat-area">
     <header class="chat-header">
       <div class="agent-info">
@@ -225,7 +225,7 @@ const clearChat = () => {
   flex-direction: column;
   height: 100vh;
   padding: 20px 24px 20px 24px;
-  background: var(--md-sys-color-surface);
+  background: var(--surface-0);
   flex: 1;
   min-width: 0;
 }
@@ -234,7 +234,7 @@ const clearChat = () => {
   justify-content: space-between;
   align-items: center;
   padding-bottom: 16px;
-  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  border-bottom: 1px solid var(--border);
   flex-shrink: 0;
 }
 .agent-info {
@@ -258,11 +258,11 @@ const clearChat = () => {
   font-size: 20px;
   font-weight: 700;
   margin: 0;
-  color: var(--md-sys-color-on-surface);
+  color: var(--text-1);
 }
 .status-badge {
-  background: var(--md-sys-color-secondary-container);
-  color: var(--md-sys-color-on-secondary-container);
+  background: var(--accent-soft);
+  color: var(--accent);
   font-size: 11px;
   font-weight: 600;
   padding: 4px 14px;
@@ -270,7 +270,7 @@ const clearChat = () => {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  border: 1px solid var(--md-sys-color-outline-variant);
+  border: 1px solid var(--border);
 }
 .status-badge i {
   font-size: 8px;
@@ -280,15 +280,15 @@ const clearChat = () => {
   background: transparent;
   border: none;
   font-size: 18px;
-  color: var(--md-sys-color-on-surface-variant);
+  color: var(--text-2);
   cursor: pointer;
   padding: 8px;
   border-radius: 50%;
   transition: background 0.2s;
 }
 .clear-btn:hover {
-  background: var(--md-sys-color-surface-container-highest);
-  color: var(--md-sys-color-on-surface);
+  background: var(--surface-2);
+  color: var(--text-1);
 }
 
 .message-list-container {
@@ -320,11 +320,11 @@ const clearChat = () => {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: var(--md-sys-color-surface-container-highest);
+  background: var(--surface-2);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--md-sys-color-on-surface-variant);
+  color: var(--text-2);
   font-size: 16px;
   flex-shrink: 0;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -339,11 +339,11 @@ const clearChat = () => {
   box-shadow: var(--md-sys-elevation-1);
 }
 .message-content {
-  background: var(--md-sys-color-surface-container);
+  background: var(--surface-1);
   padding: 14px 18px;
   border-radius: var(--coze-radius-xl, 16px) var(--coze-radius-xl, 16px) var(--coze-radius-xl, 16px) var(--coze-radius-sm, 6px);
   font-size: 14px; line-height: 1.6;
-  color: var(--md-sys-color-on-surface);
+  color: var(--text-1);
   max-width: 85%; border: none;
   word-break: break-word;
   box-shadow: var(--coze-shadow-sm, 0 1px 2px rgba(0,0,0,.04));
@@ -364,8 +364,8 @@ const clearChat = () => {
   flex-direction: row-reverse;
 }
 .message.user .message-avatar {
-  background: var(--md-sys-color-primary-container);
-  color: var(--md-sys-color-on-primary-container);
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 .message-text {
   margin-bottom: 4px;
@@ -380,7 +380,7 @@ const clearChat = () => {
 }
 .message-time {
   font-size: 11px;
-  color: var(--md-sys-color-on-surface-variant);
+  color: var(--text-2);
   display: flex;
   align-items: center;
   gap: 6px;
@@ -388,10 +388,10 @@ const clearChat = () => {
 }
 .message-time i {
   font-size: 11px;
-  color: var(--md-sys-color-on-surface-variant);
+  color: var(--text-2);
 }
 .message-time .fa-check-double {
-  color: var(--md-sys-color-primary);
+  color: var(--accent);
 }
 
 .typing-indicator {
@@ -403,7 +403,7 @@ const clearChat = () => {
 .typing-indicator span {
   width: 8px;
   height: 8px;
-  background: var(--md-sys-color-on-surface-variant);
+  background: var(--text-2);
   border-radius: 50%;
   display: inline-block;
   animation: typingBounce 1.4s infinite both;
@@ -414,13 +414,13 @@ const clearChat = () => {
   0%, 60%, 100% { transform: translateY(0); opacity: 0.3; }
   30% { transform: translateY(-6px); opacity: 1; }
 }
-.stream-cursor { animation: blink 1s step-end infinite; color: var(--md-sys-color-primary); font-weight: 700; }
+.stream-cursor { animation: blink 1s step-end infinite; color: var(--accent); font-weight: 700; }
 @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 .message-list-container::-webkit-scrollbar {
   width: 4px;
 }
 .message-list-container::-webkit-scrollbar-thumb {
-  background: var(--md-sys-color-outline-variant);
+  background: var(--border);
   border-radius: 10px;
 }
 </style>

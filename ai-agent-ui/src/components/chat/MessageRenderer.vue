@@ -246,12 +246,12 @@ function copyText(text: string) {
 /* 标题 */
 .mr-heading {
   font-weight: 700;
-  color: var(--md-sys-color-on-surface);
+  color: var(--text-1);
   margin: 4px 0 2px;
   padding-bottom: 4px;
-  border-bottom: 2px solid var(--md-sys-color-outline-variant);
+  border-bottom: 2px solid var(--border);
 }
-.mr-heading.h1 { font-size: 18px; color: var(--md-sys-color-primary); }
+.mr-heading.h1 { font-size: 18px; color: var(--accent); }
 .mr-heading.h2 { font-size: 16px; }
 .mr-heading.h3 { font-size: 14px; border-bottom: none; }
 
@@ -264,12 +264,12 @@ function copyText(text: string) {
   border-radius: 10px;
   font-size: 13px;
   line-height: 1.6;
-  border-left: 4px solid var(--md-sys-color-outline-variant);
-  background: var(--md-sys-color-surface-container);
+  border-left: 4px solid var(--border);
+  background: var(--surface-1);
   transition: all .15s;
 }
 .mr-insight:hover {
-  background: var(--md-sys-color-surface-container-highest);
+  background: var(--surface-2);
   transform: translateX(2px);
 }
 .mr-insight.key {
@@ -285,7 +285,7 @@ function copyText(text: string) {
   background: linear-gradient(135deg, #f0fdf4, #ecfdf5);
 }
 .mr-i-icon { flex-shrink: 0; font-size: 15px; margin-top: 1px; }
-.mr-i-text { flex: 1; color: var(--md-sys-color-on-surface); }
+.mr-i-text { flex: 1; color: var(--text-1); }
 
 /* 任务标记 */
 .mr-task {
@@ -311,7 +311,7 @@ function copyText(text: string) {
 .mr-task.p0 .mr-tag { background: #fee2e2; color: #dc2626; }
 .mr-task.p1 .mr-tag { background: #ffedd5; color: #ea580c; }
 .mr-task.p2 .mr-tag { background: #dcfce7; color: #16a34a; }
-.mr-t-text { color: var(--md-sys-color-on-surface); }
+.mr-t-text { color: var(--text-1); }
 
 /* 列表 */
 .mr-list-item {
@@ -321,10 +321,10 @@ function copyText(text: string) {
   padding: 2px 4px 2px 8px;
   font-size: 13px;
   line-height: 1.6;
-  color: var(--md-sys-color-on-surface-variant);
+  color: var(--text-2);
 }
 .mr-bullet {
-  color: var(--md-sys-color-primary);
+  color: var(--accent);
   flex-shrink: 0;
   font-weight: 700;
 }
@@ -372,7 +372,7 @@ function copyText(text: string) {
 /* 分割线 */
 .mr-divider {
   height: 1px;
-  background: var(--md-sys-color-outline-variant);
+  background: var(--border);
   margin: 4px 0;
   opacity: .5;
 }
@@ -382,7 +382,7 @@ function copyText(text: string) {
   margin: 0;
   font-size: 14px;
   line-height: 1.65;
-  color: var(--md-sys-color-on-surface);
+  color: var(--text-1);
   white-space: pre-wrap;
   word-break: break-word;
 }

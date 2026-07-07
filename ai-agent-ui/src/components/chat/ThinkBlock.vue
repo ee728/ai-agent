@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div v-if="hasThink" class="think-block">
     <span class="think-toggle" @click="expanded=!expanded">
       <i :class="expanded?'fas fa-chevron-up':'fas fa-chevron-down'"></i>
@@ -23,7 +23,7 @@ const thinkText = computed(() => {
 
 <style scoped>
 .think-block { margin: 4px 0; }
-.think-toggle { font-size: 11px; color: var(--md-sys-color-on-surface-variant); cursor: pointer; padding: 2px 6px; border-radius: 4px; display: inline-flex; align-items: center; gap: 4px; }
-.think-toggle:hover { background: var(--md-sys-color-surface-container-highest); }
-.think-content { margin-top: 4px; padding: 8px 12px; background: var(--md-sys-color-surface-container); border-radius: 8px; font-size: 11px; line-height: 1.5; color: var(--md-sys-color-on-surface-variant); max-height: 260px; overflow-y: auto; white-space: pre-wrap; font-family: monospace; }
+.think-toggle { font-size: 11px; color: var(--text-2); cursor: pointer; padding: 2px 6px; border-radius: 4px; display: inline-flex; align-items: center; gap: 4px; }
+.think-toggle:hover { background: var(--surface-2); }
+.think-content { margin-top: 4px; padding: 8px 12px; background: var(--surface-1); border-radius: 8px; font-size: 11px; line-height: 1.5; color: var(--text-2); max-height: 260px; overflow-y: auto; white-space: pre-wrap; font-family: monospace; }
 </style>

@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="timeline-bar" v-if="allAgents.length > 0">
     <button class="tl-nav-btn" @click="scrollLeft" :disabled="scrollPos <= 0">
       <i class="fas fa-chevron-left"></i>
@@ -108,18 +108,18 @@ function onWheel(e: WheelEvent) { scrollPos.value = Math.max(0, Math.min(maxScro
 .timeline-bar {
   display: flex; align-items: center; gap: 4px;
   padding: 8px 12px;
-  background: var(--md-sys-color-surface-container);
-  border-top: 1px solid var(--md-sys-color-outline-variant);
+  background: var(--surface-1);
+  border-top: 1px solid var(--border);
   flex-shrink: 0; height: 72px;
 }
 .tl-nav-btn {
   width: 28px; height: 28px; border: none; border-radius: 50%;
-  background: var(--md-sys-color-surface-container-highest);
-  color: var(--md-sys-color-on-surface-variant); cursor: pointer;
+  background: var(--surface-2);
+  color: var(--text-2); cursor: pointer;
   font-size: 10px; display: flex; align-items: center; justify-content: center;
   flex-shrink: 0;
 }
-.tl-nav-btn:hover:not(:disabled) { background: var(--md-sys-color-secondary-container); }
+.tl-nav-btn:hover:not(:disabled) { background: var(--accent-soft); }
 .tl-nav-btn:disabled { opacity: 0.3; cursor: default; }
 
 .tl-track {
@@ -134,12 +134,12 @@ function onWheel(e: WheelEvent) { scrollPos.value = Math.max(0, Math.min(maxScro
   display: flex; flex-direction: column; align-items: center; gap: 5px;
   width: 72px; padding: 8px 4px; border-radius: 12px; cursor: pointer;
   transition: all 0.25s; flex-shrink: 0;
-  background: var(--md-sys-color-surface-container-low);
+  background: var(--surface-1);
   position: relative;
 }
-.tl-segment:hover { background: var(--md-sys-color-surface-variant); transform: translateY(-2px); }
+.tl-segment:hover { background: var(--surface-2); transform: translateY(-2px); }
 .tl-segment.pending { opacity: 0.4; cursor: default; }
-.tl-segment.spoken { background: color-mix(in srgb, var(--c) 8%, var(--md-sys-color-surface-container-high)); }
+.tl-segment.spoken { background: color-mix(in srgb, var(--c) 8%, var(--surface-2)); }
 .tl-segment.active {
   background: color-mix(in srgb, var(--c) 18%, transparent);
   box-shadow: 0 0 0 2px var(--c), 0 4px 16px color-mix(in srgb, var(--c) 20%, transparent);
@@ -171,7 +171,7 @@ function onWheel(e: WheelEvent) { scrollPos.value = Math.max(0, Math.min(maxScro
 }
 
 .tl-label {
-  font-size: 10px; color: var(--md-sys-color-on-surface-variant);
+  font-size: 10px; color: var(--text-2);
   white-space: nowrap; font-weight: 500;
 }
 .tl-segment.active .tl-label {
@@ -190,8 +190,8 @@ function onWheel(e: WheelEvent) { scrollPos.value = Math.max(0, Math.min(maxScro
 .tl-cursor {
   position: absolute; bottom: 4px;
   width: 10px; height: 10px; border-radius: 50%;
-  background: var(--md-sys-color-primary, #6750A4);
-  box-shadow: 0 0 16px var(--md-sys-color-primary, #6750A4);
+  background: var(--accent);
+  box-shadow: 0 0 16px var(--accent);
   transition: left 0.5s cubic-bezier(0.4, 0, 0.2, 1); z-index: 2;
   animation: cursorGlow 2s ease-in-out infinite;
 }

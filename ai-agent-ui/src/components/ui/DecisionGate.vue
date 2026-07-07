@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="decision-overlay" v-if="visible">
     <div class="decision-modal">
       <div class="dg-header">
@@ -123,24 +123,24 @@ function submitAll() {
   animation: fadeIn 0.3s ease;
 }
 .decision-modal {
-  width: 640px; max-height: 80vh; background: var(--md-sys-color-surface);
+  width: 640px; max-height: 80vh; background: var(--surface-0);
   border-radius: 20px; box-shadow: var(--md-sys-elevation-3);
   display: flex; flex-direction: column; overflow: hidden;
   animation: slideUp 0.35s var(--easing-smooth, ease);
 }
 .dg-header {
   display: flex; align-items: flex-start; gap: 14px;
-  padding: 24px 24px 16px; border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  padding: 24px 24px 16px; border-bottom: 1px solid var(--border);
 }
 .dg-icon { font-size: 36px; }
-.dg-header h2 { font-size: 18px; margin: 0 0 4px; color: var(--md-sys-color-on-surface); }
-.dg-header p { font-size: 13px; color: var(--md-sys-color-on-surface-variant); margin: 0; }
+.dg-header h2 { font-size: 18px; margin: 0 0 4px; color: var(--text-1); }
+.dg-header p { font-size: 13px; color: var(--text-2); margin: 0; }
 .dg-close {
   margin-left: auto; background: none; border: none; cursor: pointer;
-  font-size: 16px; color: var(--md-sys-color-on-surface-variant);
+  font-size: 16px; color: var(--text-2);
   padding: 4px 8px; border-radius: 6px;
 }
-.dg-close:hover { background: var(--md-sys-color-surface-container-highest); }
+.dg-close:hover { background: var(--surface-2); }
 .dg-body {
   flex: 1; overflow-y: auto; padding: 16px 24px;
   display: flex; flex-direction: column; gap: 8px;
@@ -148,8 +148,8 @@ function submitAll() {
 .dg-item {
   display: flex; align-items: center; justify-content: space-between;
   padding: 10px 14px; border-radius: 12px; gap: 12px;
-  background: var(--md-sys-color-surface-container);
-  border: 1px solid var(--md-sys-color-outline-variant);
+  background: var(--surface-1);
+  border: 1px solid var(--border);
   transition: all 0.2s;
 }
 .dg-item.approved { border-color: #22c55e; background: #f0fdf4; }
@@ -159,24 +159,24 @@ function submitAll() {
   padding: 2px 8px; border-radius: 6px; font-size: 10px; color: #fff;
   white-space: nowrap; flex-shrink: 0; font-weight: 600;
 }
-.dg-text { font-size: 13px; color: var(--md-sys-color-on-surface); line-height: 1.4; }
+.dg-text { font-size: 13px; color: var(--text-1); line-height: 1.4; }
 .dg-item-actions { display: flex; gap: 4px; flex-shrink: 0; }
 .dg-btn {
-  padding: 4px 10px; border-radius: 8px; border: 1px solid var(--md-sys-color-outline-variant);
-  background: var(--md-sys-color-surface); cursor: pointer;
+  padding: 4px 10px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface-0); cursor: pointer;
   font-size: 11px; display: flex; align-items: center; gap: 4px;
-  color: var(--md-sys-color-on-surface-variant); transition: all 0.15s;
+  color: var(--text-2); transition: all 0.15s;
 }
 .dg-btn:disabled { opacity: 0.4; cursor: default; }
 .dg-btn.approve.active { background: #f0fdf4; border-color: #22c55e; color: #16a34a; }
 .dg-btn.reject.active { background: #fef2f2; border-color: #ef4444; color: #dc2626; }
 .dg-footer {
-  padding: 16px 24px; border-top: 1px solid var(--md-sys-color-outline-variant);
+  padding: 16px 24px; border-top: 1px solid var(--border);
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
 }
 .dg-stats { display: flex; gap: 12px; font-size: 12px; }
 .dg-stat { font-weight: 500; }
-.dg-stat.approved { color: #16a34a; } .dg-stat.rejected { color: #dc2626; } .dg-stat.pending { color: var(--md-sys-color-on-surface-variant); }
+.dg-stat.approved { color: #16a34a; } .dg-stat.rejected { color: #dc2626; } .dg-stat.pending { color: var(--text-2); }
 .dg-footer-actions { display: flex; gap: 8px; }
 .dg-submit {
   padding: 10px 24px; border: none; border-radius: 14px; cursor: pointer;
@@ -185,11 +185,11 @@ function submitAll() {
 }
 .dg-submit:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(255,107,107,.35); }
 .dg-submit:disabled { opacity: 0.4; cursor: default; }
-.dg-skip { padding: 8px 16px; border: 1px solid var(--md-sys-color-outline-variant); border-radius: 14px; cursor: pointer; background: var(--md-sys-color-surface); font-size: 13px; color: var(--md-sys-color-on-surface-variant); }
+.dg-skip { padding: 8px 16px; border: 1px solid var(--border); border-radius: 14px; cursor: pointer; background: var(--surface-0); font-size: 13px; color: var(--text-2); }
 .dg-confirmed { text-align: center; padding: 32px 24px; }
 .dg-confirmed-icon { font-size: 48px; margin-bottom: 12px; }
-.dg-confirmed h3 { font-size: 20px; margin: 0 0 8px; color: var(--md-sys-color-on-surface); }
-.dg-confirmed p { font-size: 14px; color: var(--md-sys-color-on-surface-variant); margin-bottom: 20px; }
+.dg-confirmed h3 { font-size: 20px; margin: 0 0 8px; color: var(--text-1); }
+.dg-confirmed p { font-size: 14px; color: var(--text-2); margin-bottom: 20px; }
 @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
 @keyframes slideUp { from { opacity: 0; transform: translateY(20px) } to { opacity: 1; transform: translateY(0) } }
 </style>

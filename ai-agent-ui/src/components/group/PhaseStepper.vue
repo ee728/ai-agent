@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="circular-stepper">
     <template v-for="(p, i) in phases" :key="p.role">
       <div :class="['cs-node', { active: p.active, done: p.done }]" :style="{ '--c': p.color }">
@@ -26,8 +26,8 @@ defineProps<{
 .circular-stepper {
   display: flex; align-items: center; justify-content: center; gap: 0;
   padding: 12px 20px; flex-shrink: 0;
-  background: var(--md-sys-color-surface);
-  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  background: var(--surface-0);
+  border-bottom: 1px solid var(--border);
 }
 .cs-node {
   display: flex; flex-direction: column; align-items: center; gap: 6px;
@@ -35,10 +35,10 @@ defineProps<{
 }
 .cs-circle {
   width: 44px; height: 44px; border-radius: 50%;
-  border: 2px solid var(--md-sys-color-outline-variant);
+  border: 2px solid var(--border);
   display: flex; align-items: center; justify-content: center;
-  font-size: 16px; color: var(--md-sys-color-on-surface-variant);
-  background: var(--md-sys-color-surface);
+  font-size: 16px; color: var(--text-2);
+  background: var(--surface-0);
   transition: all 0.4s var(--easing-smooth, ease);
 }
 .cs-node.done .cs-circle {
@@ -50,20 +50,20 @@ defineProps<{
   animation: pulseRing 2s ease-in-out infinite;
 }
 .cs-label { text-align: center; }
-.cs-name { font-size: 12px; font-weight: 600; display: block; color: var(--md-sys-color-on-surface); }
-.cs-agent { font-size: 9px; color: var(--md-sys-color-on-surface-variant); }
+.cs-name { font-size: 12px; font-weight: 600; display: block; color: var(--text-1); }
+.cs-agent { font-size: 9px; color: var(--text-2); }
 .cs-node.done .cs-name { color: var(--c); }
 .cs-node.active .cs-name { color: var(--c); }
 
 .cs-connector {
   width: 48px; height: 3px;
-  background: var(--md-sys-color-outline-variant);
+  background: var(--border);
   border-radius: 2px; margin: 0 4px;
   position: relative; flex-shrink: 0;
   transition: all 0.5s ease;
 }
 .cs-connector.active {
-  background: linear-gradient(90deg, var(--c-from), var(--md-sys-color-outline-variant));
+  background: linear-gradient(90deg, var(--c-from), var(--border));
 }
 .cs-connector.partial {
   background: linear-gradient(90deg, var(--c-from), var(--c-from));
