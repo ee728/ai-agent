@@ -4,11 +4,6 @@
     <div class="result-page" ref="pageRef">
       <!-- ===== 头部英雄区 ===== -->
       <div class="rp-hero">
-        <div class="rph-bg-shapes">
-          <div class="rph-orb orb-1"></div>
-          <div class="rph-orb orb-2"></div>
-          <div class="rph-orb orb-3"></div>
-        </div>
         <div class="rph-content">
           <div class="rph-breadcrumb">
             <i class="fas fa-fire"></i> 群策 · 交付包
@@ -349,32 +344,29 @@ function openExport(format: 'html' | 'xlsx' | 'md') {
   position: absolute; border-radius: 50%;
   filter: blur(80px); opacity: 0.15;
 }
-.orb-1 { width: 300px; height: 300px; background: #4A90D9; top: -80px; left: -60px; }
-.orb-2 { width: 250px; height: 250px; background: #059669; bottom: -60px; right: 10%; }
-.orb-3 { width: 200px; height: 200px; background: #E67E22; top: 50%; right: -40px; }
+/* decorative orbs removed (taste-skill anti-slop) */
 .rph-content { position: relative; z-index: 1; }
 .rph-breadcrumb {
-  font-size: 12px; color: rgba(255,255,255,.5); text-transform: uppercase;
-  letter-spacing: 2px; margin-bottom: 12px; display: flex; align-items: center; gap: 6px;
+  font-size: 12px; color: var(--text-3); text-transform: uppercase;
+  letter-spacing: 1.5px; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+  font-weight: 500;
 }
-.rph-breadcrumb i { color: #ff6b6b; }
+.rph-breadcrumb i { color: var(--accent); }
 .rph-title {
-  font-size: 36px; font-weight: 800; color: #fff; margin: 0 0 8px;
-  background: linear-gradient(135deg, #fff 30%, #a0c4ff);
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  background-clip: text;
+  font-size: 32px; font-weight: 700; color: var(--text-1); margin: 0 0 8px;
+  letter-spacing: -0.02em;
 }
-.rph-sub { font-size: 14px; color: rgba(255,255,255,.55); margin: 0 0 20px; }
+.rph-sub { font-size: 14px; color: var(--text-2); margin: 0 0 20px; }
 .rph-export-bar { display: flex; gap: 10px; }
 .rpe-btn {
-  padding: 10px 22px; border: 1px solid rgba(255,255,255,.2); border-radius: 12px;
-  background: rgba(255,255,255,.06); cursor: pointer; font-size: 13px; font-weight: 500;
-  color: rgba(255,255,255,.8); display: flex; align-items: center; gap: 8px;
-  transition: all .25s; backdrop-filter: blur(10px);
+  padding: 8px 16px; border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--surface-0); cursor: pointer; font: inherit; font-size: 13px; font-weight: 500;
+  color: var(--text-1); display: flex; align-items: center; gap: 8px;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
 }
-.rpe-btn:hover { background: rgba(255,255,255,.15); border-color: rgba(255,255,255,.35); transform: translateY(-1px); }
+.rpe-btn:hover { background: var(--surface-2); border-color: var(--border-strong); }
 .rpe-btn.primary { background: linear-gradient(135deg, #ff6b6b, #ee5a24); border-color: transparent; color: #fff; box-shadow: 0 4px 20px rgba(255,107,107,.3); }
-.rpe-btn.primary:hover { box-shadow: 0 8px 30px rgba(255,107,107,.45); transform: translateY(-2px); }
+.rpe-btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 
 /* ===== KPI Strip ===== */
 .kpi-strip {
@@ -451,9 +443,9 @@ function openExport(format: 'html' | 'xlsx' | 'md') {
 }
 .ch-arrow-ring {
   width: 48px; height: 48px; border-radius: 50%;
-  background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+  background: var(--accent);
   display: flex; align-items: center; justify-content: center;
-  color: #fff; font-size: 18px; box-shadow: 0 4px 16px rgba(255,107,107,.35);
+  color: var(--accent-on); font-size: 18px;
 }
 .ch-arrow-label {
   font-size: 11px; font-weight: 700; color: #ff6b6b;
@@ -559,11 +551,11 @@ function openExport(format: 'html' | 'xlsx' | 'md') {
 .rp-empty-hero h2 { font-size: 24px; font-weight: 700; color: #111827; margin: 0 0 8px; }
 .rp-empty-hero p { font-size: 14px; color: #6b7280; margin: 0 0 28px; max-width: 420px; }
 .rpeh-btn {
-  padding: 14px 36px; border: none; border-radius: 16px;
-  background: linear-gradient(135deg, #ff6b6b, #ee5a24); color: #fff;
-  cursor: pointer; font-size: 16px; font-weight: 700;
-  display: inline-flex; align-items: center; gap: 10px;
-  box-shadow: 0 6px 24px rgba(255,107,107,.35);
+  padding: 12px 24px; border: 1px solid var(--accent); border-radius: var(--radius-md);
+  background: var(--accent); color: var(--accent-on);
+  cursor: pointer; font: inherit; font-size: 14px; font-weight: 500;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: background var(--transition-fast);
   transition: all .3s;
 }
 .rpeh-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(255,107,107,.5); }
