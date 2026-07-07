@@ -111,7 +111,7 @@
       </p>
     </div>
 
-    <button class="settings-btn" @click="window.dispatchEvent(new CustomEvent('qunce:open-settings'))" title="LLM 设置">
+    <button class="settings-btn" @click="openSettingsPanel" title="LLM 设置">
       <i class="fas fa-gear"></i>
       <span v-if="!collapsed">设置</span>
     </button>
@@ -151,6 +151,10 @@ const props = defineProps<{
   groupRunning?: boolean
   groupComplete?: boolean
 }>()
+
+function openSettingsPanel() {
+  window.dispatchEvent(new CustomEvent('qunce:open-settings'))
+}
 
 const emit = defineEmits<{
   (e: 'update:collapsed', value: boolean): void
