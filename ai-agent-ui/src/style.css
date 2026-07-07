@@ -1,62 +1,63 @@
-﻿/* ===== 群策 · Coze-Inspired 设计系统 ===== */
+﻿/* ===== 群策 · Geist 设计系统 ===== */
 
 :root {
-  /* ── 基础色彩（淡紫灰调，年轻清爽）── */
-  --md-sys-color-primary: #6750A4;
-  --md-sys-color-on-primary: #FFFFFF;
-  --md-sys-color-primary-container: #EADDFF;
-  --md-sys-color-on-primary-container: #21005E;
+  /* ── Surfaces (Zinc 9-step) ── */
+  --surface-0: #FFFFFF;
+  --surface-1: #FAFAFA;
+  --surface-2: #F4F4F5;
+  --surface-3: #E4E4E7;
+  --surface-inverse: #09090B;
 
-  --md-sys-color-secondary: #625B71;
-  --md-sys-color-on-secondary: #FFFFFF;
-  --md-sys-color-secondary-container: #E8DEF8;
-  --md-sys-color-on-secondary-container: #1D192B;
+  /* ── Text ── */
+  --text-1: #09090B;
+  --text-2: #52525B;
+  --text-3: #A1A1AA;
+  --text-on-inverse: #FAFAFA;
 
-  --md-sys-color-surface: #F8F9FB;          /* 微灰底 */
-  --md-sys-color-on-surface: #1D1B20;
-  --md-sys-color-surface-variant: #E7E0EC;
-  --md-sys-color-on-surface-variant: #6B7280;  /* 柔化文字 */
+  /* ── Borders ── */
+  --border: #E4E4E7;
+  --border-strong: #D4D4D8;
 
-  --md-sys-color-surface-container: #FFFFFF;
-  --md-sys-color-surface-container-high: #F9FAFB;
-  --md-sys-color-surface-container-highest: #F3F4F6;
+  /* ── Accent (Electric Blue) ── */
+  --accent: #0066FF;
+  --accent-hover: #0052CC;
+  --accent-soft: rgba(0, 102, 255, 0.08);
+  --accent-softer: rgba(0, 102, 255, 0.04);
+  --accent-on: #FFFFFF;
 
-  --md-sys-color-outline: #D1D5DB;
-  --md-sys-color-outline-variant: #E5E7EB;
+  /* ── Semantic (only for true error/success states) ── */
+  --danger: #DC2626;
+  --danger-soft: rgba(220, 38, 38, 0.08);
+  --success: #059669;
+  --warning: #D97706;
 
-  /* ── Coze 阴影体系 ── */
-  --coze-shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
-  --coze-shadow-md: 0 2px 8px rgba(0,0,0,0.06);
-  --coze-shadow-lg: 0 4px 16px rgba(0,0,0,0.08);
-  --coze-shadow-xl: 0 8px 32px rgba(0,0,0,0.10);
-
-  /* ── Coze 圆角体系 ── */
-  --coze-radius-sm: 6px;
-  --coze-radius-md: 8px;
-  --coze-radius-lg: 12px;
-  --coze-radius-xl: 16px;
-  --coze-radius-2xl: 20px;
-
-  /* ── Coze 过渡 ── */
-  --coze-transition: 0.2s ease;
-
-  /* ── Agent 四色 ── */
+  /* ── Agent 四色（Planner 已从紫改 emerald）── */
   --agent-clarifier: #4A90D9;
   --agent-decomposer: #27AE60;
   --agent-reviewer: #E67E22;
   --agent-planner: #059669;
+  --agent-clarifier-soft: rgba(74, 144, 217, 0.10);
+  --agent-decomposer-soft: rgba(39, 174, 96, 0.10);
+  --agent-reviewer-soft: rgba(230, 126, 34, 0.10);
+  --agent-planner-soft: rgba(5, 150, 105, 0.10);
 
-  /* ── 品牌色 ── */
-  --brand-accent: #0066ff;              /* 紫蓝渐变主色 */
-  /* --brand-gradient removed: taste-skill LILA rule */
+  /* ── Radii (8/12/16 三档统一) ── */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
 
-  /* ── 动画 ── */
+  /* ── Shadows ── */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-2: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-3: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-4: 0 12px 48px rgba(0, 0, 0, 0.12);
+
+  /* ── Motion ── */
   --easing-smooth: cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-fast: 0.2s ease;
-  --transition-normal: 0.35s ease;
+  --transition-fast: 0.12s ease;
+  --transition-normal: 0.2s ease;
 }
 
-/* ── 全局 Reset ── */
 *,
 *::before,
 *::after {
@@ -67,8 +68,8 @@
 
 body {
   font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  background: var(--md-sys-color-surface);
-  color: var(--md-sys-color-on-surface);
+  background: var(--surface-1);
+  color: var(--text-1);
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -79,11 +80,25 @@ body {
   min-height: 100vh;
 }
 
-/* ── 全局滚动条 ── */
-::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: var(--md-sys-color-outline-variant);
+  background: var(--border);
   border-radius: 10px;
 }
-::-webkit-scrollbar-thumb:hover { background: var(--md-sys-color-outline); }
+::-webkit-scrollbar-thumb:hover { background: var(--border-strong); }
+
+/* ── Geist Mono ── */
+code, kbd, pre, samp {
+  font-family: 'Geist Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ── Focus visible 全局规范 ── */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
