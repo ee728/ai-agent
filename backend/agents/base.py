@@ -1,4 +1,4 @@
-"""
+﻿"""
 BaseAgent - 所有Agent的基类
 处理LLM调用、流式生成、结论抽取、RAG增强
 """
@@ -6,7 +6,6 @@ import uuid
 from typing import AsyncGenerator, Optional
 from datetime import datetime
 
-from llm.client import get_llm_client
 from config import AGENT_IDENTITIES
 from models.context import AgentRole, Conclusion, ConclusionCategory
 from models.chat import SSEEvent
@@ -27,8 +26,15 @@ class BaseAgent:
         self.model = identity["model"]
         self.welcome_message = identity["welcome_message"]
         self.placeholder = identity["placeholder"]
-        self.llm = get_llm_client()
+        self._llm = None  # type: ignore[assignment]  # 懒加载；首次调用 get_llm() 时注入
         self._retriever = None  # 延迟注入
+
+    def get_llm(self, api_key: str, base_url: Optional[str] = None, model: Optional[str] = None):
+        """按 api_key 懒获取 LLMClient；key 变化时自动换实例"""
+        from llm.client import get_llm_client  # lazy import 避免循环依赖
+        if self._llm is None or self._llm.api_key != api_key:
+            self._llm = get_llm_client(api_key=api_key, base_url=base_url, model=model)
+        return self._llm
 
     @property
     def retriever(self):
@@ -70,7 +76,7 @@ class BaseAgent:
 
         full_response = ""
         try:
-            async for token in self.llm.chat_stream(messages, model=self.model):
+            async for token in self._llm.chat_stream(messages, model=self.model):
                 full_response += token
                 # 流式输出时也过滤掉JSON起止符
                 yield SSEEvent(
@@ -115,7 +121,7 @@ class BaseAgent:
         if conversation_history:
             messages.extend(conversation_history)
         messages.append({"role": "user", "content": user_message})
-        return await self.llm.chat(messages, model=self.model)
+        return await self._llm.chat(messages, model=self.model)
 
     async def _extract_conclusions(self, response: str) -> list[Conclusion]:
         """从回复中抽取结构化结论（子类可覆写）"""
@@ -193,7 +199,7 @@ class BaseAgent:
 ## 请输出精炼版本（直接输出，不要加任何解释前缀）"""
 
         try:
-            refined = await self.llm.chat_with_system(
+            refined = await self._llm.chat_with_system(
                 "你是内容精炼专家。直接输出精炼结果，不要加任何前缀说明。",
                 prompt,
             )
