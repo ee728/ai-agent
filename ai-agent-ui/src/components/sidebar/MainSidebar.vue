@@ -106,7 +106,7 @@
 
     <!-- 结果模式 -->
     <div v-if="activeMode === 'results' && !collapsed" class="gp-section" style="padding:12px">
-      <p style="font-size:12px;color:var(--md-sys-color-on-surface-variant);margin-bottom:8px">
+      <p style="font-size:12px;color:var(--text-2);margin-bottom:8px">
         <i class="fas fa-info-circle"></i> 讨论完成后可查看和导出交付包
       </p>
     </div>
@@ -215,8 +215,8 @@ function getAgentName(r?: AgentRole) { return agentStore.getAgent(r!)?.name || '
 <style scoped>
 .sidebar {
   width: 260px; height: 100vh;
-  background: var(--md-sys-color-surface-container);
-  border-right: 1px solid var(--md-sys-color-outline-variant);
+  background: var(--surface-1);
+  border-right: 1px solid var(--border);
   display: flex; flex-direction: column;
   transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
   flex-shrink: 0; overflow: hidden;
@@ -226,16 +226,16 @@ function getAgentName(r?: AgentRole) { return agentStore.getAgent(r!)?.name || '
 .sidebar-header {
   display: flex; align-items: center; justify-content: space-between;
   padding: 20px 16px 16px;
-  border-bottom: 1px solid var(--md-sys-color-outline-variant); flex-shrink: 0;
+  border-bottom: 1px solid var(--border); flex-shrink: 0;
 }
-.brand { font-weight: 500; font-size: 18px; color: var(--md-sys-color-on-surface); white-space: nowrap; }
+.brand { font-weight: 500; font-size: 18px; color: var(--text-1); white-space: nowrap; }
 .toggle-btn {
   background: transparent; border: none; cursor: pointer; padding: 6px; border-radius: 50%;
-  color: var(--md-sys-color-on-surface-variant); font-size: 18px;
+  color: var(--text-2); font-size: 18px;
 }
-.toggle-btn:hover { background: var(--md-sys-color-surface-container-highest); }
+.toggle-btn:hover { background: var(--surface-2); }
 .new-project-btn {
-  background: var(--brand-accent);
+  background: var(--accent);
   color: #fff; border: none; cursor: pointer;
   padding: 5px 10px; border-radius: var(--coze-radius-md, 8px); font-size: 12px;
   transition: var(--coze-transition, 0.2s ease);
@@ -246,35 +246,35 @@ function getAgentName(r?: AgentRole) { return agentStore.getAgent(r!)?.name || '
 /* 项目切换 */
 .project-switcher {
   display: flex; gap: 4px; padding: 8px 12px;
-  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  border-bottom: 1px solid var(--border);
 }
 .ps-select {
   flex: 1; padding: 6px 8px; border-radius: 8px;
-  border: 1px solid var(--md-sys-color-outline-variant);
-  background: var(--md-sys-color-surface); font-size: 12px;
-  color: var(--md-sys-color-on-surface); cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--surface-0); font-size: 12px;
+  color: var(--text-1); cursor: pointer;
   min-width: 0;
 }
 .ps-new-btn {
   width: 28px; height: 28px; border: none; border-radius: 8px;
-  background: var(--brand-accent); color: #fff;
+  background: var(--accent); color: #fff;
   font-size: 16px; cursor: pointer; flex-shrink: 0;
 }
 
 /* 模式 Tab */
 .mode-tabs {
-  display: flex; padding: 8px; gap: 4px; border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  display: flex; padding: 8px; gap: 4px; border-bottom: 1px solid var(--border);
   flex-shrink: 0;
 }
 .mode-tab {
   flex: 1; padding: 6px 4px; border: none; border-radius: 8px;
   background: transparent; cursor: pointer; font-size: 11px; font-weight: 500;
-  color: var(--md-sys-color-on-surface-variant);
+  color: var(--text-2);
   display: flex; align-items: center; justify-content: center; gap: 4px;
   transition: all 0.2s;
 }
-.mode-tab:hover { background: var(--md-sys-color-surface-container-highest); }
-.mode-tab.active { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+.mode-tab:hover { background: var(--surface-2); }
+.mode-tab.active { background: var(--accent-soft); color: var(--accent); }
 .group-dot { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; animation: pulseGlow 1.5s infinite; }
 
 /* Agent 列表 */
@@ -287,60 +287,60 @@ function getAgentName(r?: AgentRole) { return agentStore.getAgent(r!)?.name || '
   padding: 8px 12px; border-radius: 14px; transition: background 0.15s;
   cursor: default; background: transparent;
 }
-.agent-item:hover { background: var(--md-sys-color-surface-container-highest); }
-.agent-item.active { background: var(--md-sys-color-secondary-container); }
+.agent-item:hover { background: var(--surface-2); }
+.agent-item.active { background: var(--accent-soft); }
 .agent-left { display: flex; align-items: center; gap: 12px; flex: 1; cursor: pointer; min-width: 0; }
 .agent-icon {
   width: 40px; height: 40px; border-radius: 12px;
   display: flex; align-items: center; justify-content: center;
   color: white; font-size: 18px; flex-shrink: 0;
 }
-.agent-name { font-weight: 600; font-size: 15px; color: var(--md-sys-color-on-surface); white-space: nowrap; }
+.agent-name { font-weight: 600; font-size: 15px; color: var(--text-1); white-space: nowrap; }
 .agent-desc {
-  font-size: 12px; color: var(--md-sys-color-on-surface-variant);
+  font-size: 12px; color: var(--text-2);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100px;
 }
 .agent-actions { display: flex; align-items: center; gap: 6px; }
 .upload-btn {
-  background: transparent; border: none; color: var(--md-sys-color-on-surface-variant);
+  background: transparent; border: none; color: var(--text-2);
   cursor: pointer; font-size: 16px; padding: 4px; border-radius: 6px;
 }
-.upload-btn:hover { background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface); }
+.upload-btn:hover { background: var(--surface-2); color: var(--text-1); }
 .knowledge-indicator { font-size: 14px; }
 
 /* 群聊面板 */
 .group-panel { flex: 1; overflow-y: auto; }
-.gp-section { padding: 12px; border-bottom: 1px solid var(--md-sys-color-outline-variant); }
-.gp-section h4 { font-size: 12px; color: var(--md-sys-color-on-surface-variant); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+.gp-section { padding: 12px; border-bottom: 1px solid var(--border); }
+.gp-section h4 { font-size: 12px; color: var(--text-2); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
 
 .phase-list { display: flex; flex-direction: column; gap: 2px; }
 .phase-item { display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: 11px; }
 .phase-dot {
-  width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--md-sys-color-outline-variant);
+  width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--border);
   display: flex; align-items: center; justify-content: center; font-size: 9px; color: #fff;
   flex-shrink: 0; transition: all 0.3s;
 }
 .phase-item.done .phase-dot { background: var(--c); border-color: var(--c); }
 .phase-item.active .phase-dot { border-color: var(--c); animation: pulseRing 1.5s infinite; }
 .phase-info { display: flex; flex-direction: column; }
-.phase-name { font-weight: 500; color: var(--md-sys-color-on-surface); }
-.phase-agent { font-size: 10px; color: var(--md-sys-color-on-surface-variant); }
+.phase-name { font-weight: 500; color: var(--text-1); }
+.phase-agent { font-size: 10px; color: var(--text-2); }
 
 .agent-status-row { display: flex; align-items: center; gap: 6px; padding: 4px 0; font-size: 11px; }
-.asr-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--md-sys-color-outline-variant); }
+.asr-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--border); }
 .agent-status-row.speaking .asr-dot { background: var(--c); animation: pulseGlow 1s infinite; }
 .asr-name { flex: 1; }
 .asr-state { font-size: 11px; }
 
 .mini-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
-.ms-item { text-align: center; padding: 6px; background: var(--md-sys-color-surface-container-highest); border-radius: 8px; }
+.ms-item { text-align: center; padding: 6px; background: var(--surface-2); border-radius: 8px; }
 .ms-num { font-size: 16px; font-weight: 700; color: var(--c); display: block; }
-.ms-lbl { font-size: 9px; color: var(--md-sys-color-on-surface-variant); }
+.ms-lbl { font-size: 9px; color: var(--text-2); }
 
 .btn-view-results {
   width: 100%; padding: 10px; border: none; border-radius: var(--coze-radius-lg, 12px);
   cursor: pointer; font-size: 12px; font-weight: 600;
-  background: var(--brand-accent);
+  background: var(--accent);
   color: #fff; transition: var(--coze-transition, 0.2s ease);
   box-shadow: var(--coze-shadow-sm, 0 1px 2px rgba(0,0,0,.04));
 }
@@ -362,15 +362,23 @@ function getAgentName(r?: AgentRole) { return agentStore.getAgent(r!)?.name || '
   padding: 9px 12px;
   display: flex; align-items: center; gap: 10px;
   background: transparent;
-  border: 1px solid var(--md-sys-color-outline-variant, #e4e4e7);
-  border-radius: 8px;
-  color: var(--md-sys-color-on-surface-variant, #52525b);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-2);
   cursor: pointer;
   font: inherit;
   font-size: 13px;
-  transition: background 0.12s ease, color 0.12s ease;
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
 }
-.settings-btn:hover { background: var(--md-sys-color-surface-container, #fafafa); color: var(--md-sys-color-on-surface, #09090b); }
+.settings-btn:hover {
+  background: var(--surface-2);
+  color: var(--text-1);
+  border-color: var(--border-strong);
+}
+.settings-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 .settings-btn i { font-size: 14px; }
 
 </style>
