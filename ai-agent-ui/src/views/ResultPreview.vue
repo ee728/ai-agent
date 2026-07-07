@@ -334,18 +334,10 @@ function openExport(format: 'html' | 'xlsx' | 'md') {
 
 /* ===== 英雄区 ===== */
 .rp-hero {
-  position: relative;
   padding: 48px 40px 36px;
-  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-  overflow: hidden;
+  background: var(--surface-0);
+  border-bottom: 1px solid var(--border);
 }
-.rph-bg-shapes { position: absolute; inset: 0; pointer-events: none; }
-.rph-orb {
-  position: absolute; border-radius: 50%;
-  filter: blur(80px); opacity: 0.15;
-}
-/* decorative orbs removed (taste-skill anti-slop) */
-.rph-content { position: relative; z-index: 1; }
 .rph-breadcrumb {
   font-size: 12px; color: var(--text-3); text-transform: uppercase;
   letter-spacing: 1.5px; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
@@ -365,7 +357,7 @@ function openExport(format: 'html' | 'xlsx' | 'md') {
   transition: background var(--transition-fast), border-color var(--transition-fast);
 }
 .rpe-btn:hover { background: var(--surface-2); border-color: var(--border-strong); }
-.rpe-btn.primary { background: linear-gradient(135deg, #ff6b6b, #ee5a24); border-color: transparent; color: #fff; box-shadow: 0 4px 20px rgba(255,107,107,.3); }
+.rpe-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-on); }
 .rpe-btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 
 /* ===== KPI Strip ===== */
@@ -448,7 +440,7 @@ function openExport(format: 'html' | 'xlsx' | 'md') {
   color: var(--accent-on); font-size: 18px;
 }
 .ch-arrow-label {
-  font-size: 11px; font-weight: 700; color: #ff6b6b;
+  font-size: 11px; font-weight: 600; color: var(--accent);
   text-transform: uppercase; letter-spacing: 1px;
 }
 
