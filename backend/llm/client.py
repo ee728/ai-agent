@@ -1,30 +1,30 @@
-"""
-统一LLM客户端 - DeepSeek API（OpenAI兼容协议）
-"""
-import os
+﻿"""统一LLM客户端 - 支持运行时注入 API key / base_url / model"""
 from typing import AsyncGenerator, Optional
 from openai import AsyncOpenAI
 
-from config import (
-    DEEPSEEK_API_KEY,
-    DEEPSEEK_BASE_URL,
-    DEEPSEEK_MODEL,
-    LLM_TEMPERATURE,
-    LLM_MAX_TOKENS,
-)
+from config import DEEPSEEK_BASE_URL, DEEPSEEK_MODEL, LLM_TEMPERATURE, LLM_MAX_TOKENS
 
 
 class LLMClient:
-    """DeepSeek API 客户端（OpenAI兼容）"""
+    """按 api_key 隔离的 OpenAI 兼容 LLM 客户端"""
 
-    def __init__(self):
+    def __init__(
+        self,
+        api_key: str,
+        base_url: str = DEEPSEEK_BASE_URL,
+        model: str = DEEPSEEK_MODEL,
+    ):
+        if not api_key:
+            raise ValueError("api_key is required")
+        self.api_key = api_key
+        self.base_url = base_url
+        self.default_model = model
         self.client = AsyncOpenAI(
-            api_key=DEEPSEEK_API_KEY,
-            base_url=DEEPSEEK_BASE_URL,
-            timeout=60.0,  # 60秒超时，防止卡死
+            api_key=api_key,
+            base_url=base_url,
+            timeout=60.0,
             max_retries=1,
         )
-        self.default_model = DEEPSEEK_MODEL
 
     async def chat(
         self,
@@ -81,12 +81,23 @@ class LLMClient:
         return await self.chat(messages, model=model)
 
 
-# 全局单例
-_llm_client: Optional[LLMClient] = None
+_cache: dict[tuple, LLMClient] = {}
 
 
-def get_llm_client() -> LLMClient:
-    global _llm_client
-    if _llm_client is None:
-        _llm_client = LLMClient()
-    return _llm_client
+def get_llm_client(
+    api_key: str,
+    base_url: Optional[str] = None,
+    model: Optional[str] = None,
+) -> LLMClient:
+    """按 (api_key, base_url, model) 元组缓存并返回 LLMClient"""
+    if not api_key:
+        raise ValueError("api_key is required")
+    key = (api_key, base_url or DEEPSEEK_BASE_URL, model or DEEPSEEK_MODEL)
+    if key not in _cache:
+        _cache[key] = LLMClient(api_key=key[0], base_url=key[1], model=key[2])
+    return _cache[key]
+
+
+def clear_llm_client_cache() -> None:
+    """清空缓存（测试用 + 管理员重置用）"""
+    _cache.clear()
