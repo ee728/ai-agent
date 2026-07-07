@@ -1,4 +1,4 @@
-import type { Agent } from '../types/index'
+﻿import type { Agent } from '../types/index'
 
 export const agents: Agent[] = [
   {
@@ -49,7 +49,7 @@ export const agents: Agent[] = [
     name: '交付规划师',
     shortName: '规划师',
     icon: 'fas fa-calendar-check',
-    primaryColor: '#8E44AD',
+    primaryColor: '#059669',
     description: '交付计划与风险管理',
     welcomeMessage: '交付规划师报到！让我们制定可行的交付计划。',
     model: 'DeepSeek-Chat',
